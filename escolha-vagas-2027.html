@@ -959,29 +959,23 @@ async function api(acao, dados = {}){
 
   }
 
-  const form = new URLSearchParams();
-
-  form.set("page", API_PAGE);
-
-  form.set("action", acao);
-
-  form.set("acao", acao);
-
-  form.set("payload", JSON.stringify(payload));
-
   const resposta = await fetch(API_URL, {
 
-    method:"POST",
+  method: "POST",
 
-    body:form,
+  headers: {
+    "Content-Type": "text/plain;charset=UTF-8"
+  },
 
-    redirect:"follow",
+  body: JSON.stringify(payload),
 
-    cache:"no-store",
+  redirect: "follow",
 
-    credentials:"omit"
+  cache: "no-store",
 
-  });
+  credentials: "omit"
+
+});
 
   const texto = await resposta.text();
 
