@@ -1,0 +1,2688 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Escolha de Vagas 2027 | Contenda</title>
+
+<style>
+
+:root{
+  --bg:#f5f7fb;
+  --card:#fff;
+  --text:#111827;
+  --muted:#6b7280;
+  --border:#e5e7eb;
+  --primary:#0b4aa2;
+  --primary2:#0a2a5a;
+  --danger:#b91c1c;
+  --ok:#047857;
+  --warn:#a16207;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+
+header{
+  background:linear-gradient(90deg,var(--primary2),var(--primary));
+  color:#fff;
+  padding:18px 16px;
+}
+
+.topbar{
+  max-width:1100px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  flex-wrap:wrap;
+}
+
+.logos{
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+
+.logo{
+  height:60px;
+  width:auto;
+  background:#fff;
+  border-radius:10px;
+  padding:6px 8px;
+}
+
+.titles h1{
+  margin:0;
+  font-size:20px;
+}
+
+.titles p{
+  margin:5px 0;
+  font-size:13px;
+}
+
+.stepper{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  max-width:1100px;
+  margin:16px auto 0;
+}
+
+.pill{
+  font-size:12px;
+  padding:7px 12px;
+  border-radius:999px;
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.25);
+  opacity:.65;
+}
+
+.pill.active{
+  background:#fff;
+  color:var(--primary2);
+  font-weight:800;
+  opacity:1;
+}
+
+main{
+  max-width:1100px;
+  margin:0 auto;
+  padding:22px 16px;
+}
+
+.card{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:22px;
+  box-shadow:0 2px 8px rgba(0,0,0,.04);
+}
+
+.login-card{
+  max-width:480px;
+  margin:30px auto;
+}
+
+h2{
+  margin:0 0 12px;
+  font-size:20px;
+}
+
+h3{
+  font-size:16px;
+  margin:0 0 10px;
+}
+
+.muted{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.5;
+}
+
+label{
+  display:block;
+  font-weight:700;
+  font-size:14px;
+  margin:0 0 7px;
+}
+
+input,select,button{
+  width:100%;
+  padding:12px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  font-size:15px;
+}
+
+input,select{
+  background:#fff;
+}
+
+input:focus,select:focus{
+  outline:none;
+  border-color:#93c5fd;
+  box-shadow:0 0 0 3px rgba(147,197,253,.35);
+}
+
+.btn{
+  cursor:pointer;
+  border:none;
+  font-weight:800;
+  margin-top:10px;
+}
+
+.btn.primary{
+  background:var(--primary);
+  color:#fff;
+}
+
+.btn.secondary{
+  background:#eef2f7;
+  color:var(--primary2);
+  border:1px solid var(--border);
+}
+
+.btn:disabled{
+  opacity:.55;
+  cursor:not-allowed;
+}
+
+.grid{
+  display:grid;
+  gap:12px;
+}
+
+.grid.two{
+  grid-template-columns:1fr 1fr;
+}
+
+.layout{
+  display:grid;
+  gap:15px;
+  grid-template-columns:1.2fr .8fr;
+  align-items:start;
+}
+
+@media(max-width:800px){
+  .layout,.grid.two{
+    grid-template-columns:1fr;
+  }
+}
+
+.choice{
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:14px;
+  background:#fafafa;
+  margin-top:12px;
+}
+
+.choice-title{
+  font-weight:800;
+  color:var(--primary2);
+  margin-bottom:12px;
+}
+
+.info{
+  background:#eff6ff;
+  border:1px solid #bfdbfe;
+  border-radius:12px;
+  padding:14px;
+  font-size:13px;
+  line-height:1.6;
+  margin:12px 0;
+}
+
+.warning{
+  background:#fff7ed;
+  border:1px solid #fed7aa;
+  color:#92400e;
+  padding:12px;
+  border-radius:10px;
+  margin-top:10px;
+  font-size:13px;
+  line-height:1.5;
+}
+
+.success{
+  background:#ecfdf5;
+  border:1px solid #a7f3d0;
+  color:#065f46;
+  border-radius:12px;
+  padding:15px;
+  margin-top:12px;
+}
+
+.error{
+  color:var(--danger);
+  font-size:13px;
+  line-height:1.5;
+  margin-top:12px;
+}
+
+.message{
+  font-size:13px;
+  margin-top:12px;
+  line-height:1.5;
+}
+
+.hidden{
+  display:none!important;
+}
+
+.divider{
+  height:1px;
+  background:var(--border);
+  margin:16px 0;
+}
+
+.data-label{
+  font-size:12px;
+  color:var(--muted);
+}
+
+.data-value{
+  font-size:15px;
+  font-weight:700;
+  margin-bottom:12px;
+  overflow-wrap:anywhere;
+}
+
+.check-row{
+  display:flex;
+  align-items:flex-start;
+  gap:8px;
+  margin-top:10px;
+}
+
+.check-row input{
+  width:18px;
+  height:18px;
+  flex-shrink:0;
+}
+
+.check-row label{
+  font-weight:500;
+  font-size:13px;
+  margin:0;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:12px;
+}
+
+th,td{
+  padding:9px 6px;
+  border-bottom:1px solid var(--border);
+  text-align:left;
+  vertical-align:top;
+}
+
+th{
+  background:#f3f4f6;
+}
+
+.table-wrap{
+  overflow:auto;
+  max-height:650px;
+}
+
+.otp{
+  text-align:center;
+  letter-spacing:10px;
+  font-size:28px;
+  font-weight:800;
+}
+
+.center{
+  text-align:center;
+}
+
+.mail-icon{
+  font-size:45px;
+  margin:8px 0 16px;
+}
+
+.test-label{
+  font-size:12px;
+  text-align:center;
+  padding:7px;
+  background:#fff7ed;
+  color:#92400e;
+  border-bottom:1px solid #fed7aa;
+}
+
+footer{
+  max-width:1100px;
+  margin:auto;
+  padding:0 16px 20px;
+}
+
+.foot{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:14px;
+  font-size:12px;
+  color:#374151;
+  text-align:center;
+  line-height:1.6;
+}
+
+#printArea{
+  display:none;
+}
+
+@media print{
+
+  @page{
+    size:A4;
+    margin:15mm;
+  }
+
+  header,main,footer,.test-label{
+    display:none!important;
+  }
+
+  #printArea{
+    display:block!important;
+  }
+
+  body{
+    background:#fff;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+  <div class="topbar">
+
+    <div class="brand">
+
+      <div class="logos">
+
+        <img class="logo"
+          src="logo-prefeitura.png"
+          alt="Prefeitura Municipal de Contenda"
+          onerror="this.style.display='none'">
+
+        <img class="logo"
+          src="logo-secretaria.png"
+          alt="Secretaria Municipal de Educação"
+          onerror="this.style.display='none'">
+
+      </div>
+
+      <div class="titles">
+
+        <h1>Escolha de Vagas 2027</h1>
+
+        <p>Professores da Educação Infantil</p>
+
+        <p>Rede Municipal de Ensino de Contenda</p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="stepper">
+
+    <span class="pill active" id="pill1">
+      1. Identificação
+    </span>
+
+    <span class="pill" id="pill2">
+      2. Verificação
+    </span>
+
+    <span class="pill" id="pill3">
+      3. Escolhas
+    </span>
+
+    <span class="pill" id="pill4">
+      4. Resultado
+    </span>
+
+  </div>
+
+</header>
+
+<div class="test-label">
+  AMBIENTE DE TESTES — ESCOLHA DE VAGAS 2027
+</div>
+
+<main>
+
+<!-- TELA 1 — IDENTIFICAÇÃO -->
+
+<section id="step1">
+
+  <div class="card login-card">
+
+    <h2 class="center">
+      Bem-vindo(a)!
+    </h2>
+
+    <p class="muted center">
+      Informe seu CPF para acessar o Sistema de
+      Escolha de Vagas da Educação Infantil.
+    </p>
+
+    <form id="formCpf">
+
+      <label for="cpf">
+        CPF
+      </label>
+
+      <input
+        id="cpf"
+        type="text"
+        inputmode="numeric"
+        maxlength="14"
+        placeholder="000.000.000-00"
+        autocomplete="off"
+        required>
+
+      <button
+        class="btn primary"
+        id="btnContinuar"
+        type="submit">
+
+        Continuar
+
+      </button>
+
+    </form>
+
+    <div id="msg1" class="message"
+      role="status" aria-live="polite"></div>
+
+    <div class="divider"></div>
+
+    <p class="muted center">
+
+      Para sua segurança, será enviado um código
+      de verificação ao e-mail cadastrado na
+      Secretaria Municipal de Educação.
+
+    </p>
+
+  </div>
+
+</section>
+
+
+<!-- TELA 2 — VERIFICAÇÃO POR E-MAIL -->
+
+<section id="step2" class="hidden">
+
+  <div class="card login-card">
+
+    <div class="center">
+
+      <div class="mail-icon">✉️</div>
+
+      <h2>Verifique seu e-mail</h2>
+
+      <p class="muted">
+
+        Informe o código de seis dígitos enviado
+        ao seu e-mail cadastrado.
+
+      </p>
+
+    </div>
+
+    <form id="formCodigo">
+
+      <label for="codigo">
+
+        Código de verificação
+
+      </label>
+
+      <input
+        class="otp"
+        id="codigo"
+        type="text"
+        inputmode="numeric"
+        maxlength="6"
+        autocomplete="one-time-code"
+        placeholder="000000"
+        required>
+
+      <button
+        class="btn primary"
+        id="btnValidar"
+        type="submit">
+
+        Validar código e acessar
+
+      </button>
+
+    </form>
+
+    <div id="msg2" class="message"
+      role="status" aria-live="polite"></div>
+
+    <p class="muted center" id="tempoCodigo">
+
+      O código é válido por 10 minutos.
+
+    </p>
+
+    <button
+      class="btn secondary"
+      id="btnReenviar"
+      type="button">
+
+      Reenviar código
+
+    </button>
+
+    <button
+      class="btn secondary"
+      id="btnVoltarCpf"
+      type="button">
+
+      Voltar para identificação
+
+    </button>
+
+  </div>
+
+</section>
+
+
+<!-- TELA 3 — ESCOLHA DE VAGAS -->
+
+<section id="step3" class="hidden">
+
+  <div class="layout">
+
+    <div class="grid">
+
+      <div class="card">
+
+        <h2>Identificação do(a) professor(a)</h2>
+
+        <div class="data-label">Nome completo</div>
+
+        <div class="data-value" id="profNome"></div>
+
+        <div class="grid two">
+
+          <div>
+
+            <div class="data-label">Classificação</div>
+
+            <div class="data-value" id="profCodigo"></div>
+
+          </div>
+
+          <div>
+
+            <div class="data-label">Data de admissão</div>
+
+            <div class="data-value" id="profAdmissao"></div>
+
+          </div>
+
+          <div>
+
+            <div class="data-label">Lotação atual</div>
+
+            <div class="data-value" id="profLotacao"></div>
+
+          </div>
+
+          <div>
+
+            <div class="data-label">Função</div>
+
+            <div class="data-value" id="profFuncao"></div>
+
+          </div>
+
+        </div>
+
+        <div id="avisoFuncao"
+          class="info hidden"></div>
+
+      </div>
+
+
+      <div class="card">
+
+        <h2>Escolha suas vagas</h2>
+
+        <div class="info">
+
+          Selecione até três opções em ordem de
+          preferência.
+
+          <br><br>
+
+          O sistema respeitará a prioridade dos
+          profissionais lotados na instituição e,
+          posteriormente, a ordem de classificação.
+
+          <br><br>
+
+          Caso a primeira opção não possa ser
+          atendida, serão analisadas as demais
+          opções, na ordem informada.
+
+        </div>
+
+        <div id="choicesWrap"></div>
+
+        <button
+          class="btn secondary"
+          id="btnAtualizarVagas">
+
+          Atualizar vagas disponíveis
+
+        </button>
+
+        <button
+          class="btn primary"
+          id="btnEnviar">
+
+          Confirmar escolhas
+
+        </button>
+
+        <div id="msg3" class="message"
+          role="status" aria-live="polite"></div>
+
+        <button
+          class="btn secondary"
+          id="btnConsultar">
+
+          Consultar minha situação
+
+        </button>
+
+        <button
+          class="btn secondary"
+          id="btnSair3">
+
+          Sair do sistema
+
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <aside class="card">
+
+      <h2>Painel de vagas</h2>
+
+      <p class="muted">
+
+        Vagas disponibilizadas pelo sistema para
+        sua escolha. A disponibilidade não garante
+        a confirmação imediata da vaga.
+
+      </p>
+
+      <div id="totalVagas" class="info"></div>
+
+      <div class="table-wrap"
+        id="vagasTableWrap"></div>
+
+      <div class="divider"></div>
+
+      <div class="muted" id="syncStatus"></div>
+
+    </aside>
+
+  </div>
+
+</section>
+
+
+<!-- TELA 4 — RESULTADO -->
+
+<section id="step4" class="hidden">
+
+  <div class="card" style="max-width:760px;margin:auto">
+
+    <h2>Acompanhamento das escolhas</h2>
+
+    <div class="data-label">Professor(a)</div>
+
+    <div class="data-value" id="resultadoNome"></div>
+
+    <div id="resultBox"></div>
+
+    <div id="cienciaBox" class="warning hidden">
+
+      <h3>Ciência de titularidade</h3>
+
+      <div id="cienciaTexto"></div>
+
+      <div class="check-row">
+
+        <input type="checkbox" id="cienciaConfirmada">
+
+        <label for="cienciaConfirmada">
+
+          Declaro estar ciente de que a vaga
+          pertence ao profissional identificado
+          e está disponível em razão do exercício
+          de outra função.
+
+        </label>
+
+      </div>
+
+      <button
+        class="btn primary"
+        id="btnConfirmarCiencia">
+
+        Confirmar ciência
+
+      </button>
+
+    </div>
+
+    <button
+      class="btn primary hidden"
+      id="btnNovaEscolha">
+
+      Realizar nova escolha
+
+    </button>
+
+    <button
+      class="btn secondary"
+      id="btnAtualizarResultado">
+
+      Atualizar minha situação
+
+    </button>
+
+    <button
+      class="btn secondary hidden"
+      id="btnImprimir">
+
+      Imprimir consulta de resultado
+
+    </button>
+
+    <button
+      class="btn secondary"
+      id="btnSair4">
+
+      Sair do sistema
+
+    </button>
+
+    <div id="msg4" class="message"
+      role="status" aria-live="polite"></div>
+
+  </div>
+
+</section>
+
+</main>
+
+
+<footer>
+
+  <div class="foot">
+
+    <b>Prefeitura Municipal de Contenda</b>
+
+    <br>
+
+    Secretaria Municipal de Educação,
+    Cultura, Esporte e Turismo
+
+    <br>
+
+    Sistema de Escolha de Vagas 2027 —
+    Educação Infantil
+
+  </div>
+
+</footer>
+
+
+<!-- ÁREA DE IMPRESSÃO -->
+
+<div id="printArea">
+
+  <div style="text-align:center">
+
+    <img src="logo-prefeitura.png"
+      alt="Prefeitura"
+      style="height:65px;margin:10px">
+
+    <img src="logo-secretaria.png"
+      alt="Secretaria"
+      style="height:65px;margin:10px">
+
+    <h2>Consulta de Resultado — TESTE</h2>
+
+    <p>Escolha de Vagas 2027</p>
+
+    <p>Rede Municipal de Ensino de Contenda</p>
+
+  </div>
+
+  <hr>
+
+  <div id="printContent"></div>
+
+  <hr>
+
+  <p style="font-size:12px">
+
+    Documento de consulta emitido no ambiente
+    de testes. Não possui validade como
+    comprovante oficial de atribuição de vaga.
+
+  </p>
+
+</div>
+
+
+<script>
+
+/************************************************************
+ 01. CONFIGURAÇÃO DO SERVIDOR
+************************************************************/
+
+const API_URL =
+  "https://script.google.com/macros/s/AKfycbyYTKDUO_tN1mWrTeXiUr4UgGCxGZMcIVPhzygZ1IGnTfJq-zJUOsjO1KsVeI-edAQb/exec";
+
+const API_PAGE = "escolha_vagas";
+
+const $ = id => document.getElementById(id);
+
+let cpfAtual = "";
+
+let desafioAtual = "";
+
+let tokenAtual = "";
+
+let professorAtual = null;
+
+let vagasAtuais = [];
+
+let situacaoAtual = null;
+
+let telaAtual = 1;
+
+let ocupado = false;
+
+let timerCodigo = null;
+
+let codigoExpiraEm = 0;
+
+let reenvioLiberadoEm = 0;
+
+
+/************************************************************
+ 02. COMUNICAÇÃO COM APPS SCRIPT
+************************************************************/
+
+async function api(acao, dados = {}){
+
+  const payload = {
+
+    ...dados,
+
+    page: API_PAGE,
+
+    action: acao,
+
+    acao: acao
+
+  };
+
+  if(tokenAtual){
+
+    payload.token = tokenAtual;
+
+  }
+
+  const form = new URLSearchParams();
+
+  form.set("page", API_PAGE);
+
+  form.set("action", acao);
+
+  form.set("acao", acao);
+
+  form.set("payload", JSON.stringify(payload));
+
+  const resposta = await fetch(API_URL, {
+
+    method:"POST",
+
+    body:form,
+
+    redirect:"follow",
+
+    cache:"no-store",
+
+    credentials:"omit"
+
+  });
+
+  const texto = await resposta.text();
+
+  let resultado;
+
+  try{
+
+    resultado = JSON.parse(texto);
+
+  }catch{
+
+    throw new Error(
+      "O servidor não retornou uma resposta válida. " +
+      "Confira a implantação do Apps Script."
+    );
+
+  }
+
+  if(resultado.sessaoExpirada){
+
+    limparSessao();
+
+    abrirTela(1);
+
+    throw new Error(
+      "Sua sessão expirou. Realize o acesso novamente."
+    );
+
+  }
+
+  if(!resposta.ok || !resultado.ok){
+
+    throw new Error(
+
+      resultado.mensagem ||
+
+      resultado.error ||
+
+      "Não foi possível concluir a operação."
+
+    );
+
+  }
+
+  return resultado;
+
+}
+
+
+/************************************************************
+ 03. UTILITÁRIOS
+************************************************************/
+
+function digitos(valor){
+
+  return String(valor || "").replace(/\D/g,"");
+
+}
+
+function formatarCpf(valor){
+
+  const d = digitos(valor).slice(0,11);
+
+  return d
+
+    .replace(/^(\d{3})(\d)/,"$1.$2")
+
+    .replace(/^(\d{3})\.(\d{3})(\d)/,"$1.$2.$3")
+
+    .replace(/\.(\d{3})(\d)/,".$1-$2");
+
+}
+
+function cpfValido(valor){
+
+  const cpf = digitos(valor);
+
+  if(cpf.length !== 11) return false;
+
+  if(/^(\d)\1+$/.test(cpf)) return false;
+
+  function calcular(base,fator){
+
+    let soma = 0;
+
+    for(let i=0;i<base.length;i++){
+
+      soma += Number(base[i]) * (fator-i);
+
+    }
+
+    const resto = (soma*10)%11;
+
+    return resto === 10 ? 0 : resto;
+
+  }
+
+  return (
+
+    calcular(cpf.slice(0,9),10) === Number(cpf[9]) &&
+
+    calcular(cpf.slice(0,10),11) === Number(cpf[10])
+
+  );
+
+}
+
+function escapar(valor){
+
+  return String(valor ?? "")
+
+    .replace(/&/g,"&amp;")
+
+    .replace(/</g,"&lt;")
+
+    .replace(/>/g,"&gt;")
+
+    .replace(/"/g,"&quot;")
+
+    .replace(/'/g,"&#39;");
+
+}
+
+function formatarData(valor){
+
+  if(!valor) return "Não informada";
+
+  const texto = String(valor);
+
+  const partes = texto.match(
+    /^(\d{4})-(\d{2})-(\d{2})/
+  );
+
+  if(partes){
+
+    return `${partes[3]}/${partes[2]}/${partes[1]}`;
+
+  }
+
+  return texto;
+
+}
+
+function mensagem(id,texto,erro=false){
+
+  const el = $(id);
+
+  el.textContent = texto || "";
+
+  el.className = erro ? "error" : "message";
+
+}
+
+function erroAtual(erro){
+
+  mensagem(
+    "msg"+telaAtual,
+    erro.message || String(erro),
+    true
+  );
+
+}
+
+function abrirTela(numero){
+
+  telaAtual = numero;
+
+  for(let i=1;i<=4;i++){
+
+    $("step"+i).classList.toggle(
+      "hidden",i!==numero
+    );
+
+    $("pill"+i).classList.toggle(
+      "active",i===numero
+    );
+
+    mensagem("msg"+i,"");
+
+  }
+
+  window.scrollTo(0,0);
+
+}
+
+async function executar(botao,texto,funcao){
+
+  if(ocupado) return;
+
+  ocupado = true;
+
+  const original = botao.textContent;
+
+  botao.disabled = true;
+
+  botao.textContent = texto;
+
+  try{
+
+    await funcao();
+
+  }catch(erro){
+
+    erroAtual(erro);
+
+  }finally{
+
+    ocupado = false;
+
+    botao.disabled = false;
+
+    botao.textContent = original;
+
+    atualizarRelogio();
+
+  }
+
+}
+
+
+/************************************************************
+ 04. SOLICITAR CÓDIGO POR E-MAIL
+************************************************************/
+
+$("cpf").addEventListener("input",e=>{
+
+  e.target.value = formatarCpf(e.target.value);
+
+});
+
+$("formCpf").addEventListener("submit",e=>{
+
+  e.preventDefault();
+
+  executar(
+
+    $("btnContinuar"),
+
+    "Enviando código...",
+
+    async()=>{
+
+      if(!cpfValido($("cpf").value)){
+
+        throw new Error("Informe um CPF válido.");
+
+      }
+
+      cpfAtual = digitos($("cpf").value);
+
+      await solicitarCodigo();
+
+    }
+
+  );
+
+});
+
+async function solicitarCodigo(){
+
+  const resposta = await api(
+
+    "solicitar_acesso",
+
+    {cpf:cpfAtual}
+
+  );
+
+  if(!resposta.desafio){
+
+    throw new Error(
+      "O servidor não retornou o desafio de autenticação."
+    );
+
+  }
+
+  desafioAtual = resposta.desafio;
+
+  $("codigo").value = "";
+
+  codigoExpiraEm = Date.now() +
+
+    Number(resposta.validade || 600)*1000;
+
+  reenvioLiberadoEm = Date.now()+60000;
+
+  abrirTela(2);
+
+  mensagem(
+    "msg2",
+    "Código enviado ao e-mail cadastrado."
+  );
+
+  iniciarRelogio();
+
+  $("codigo").focus();
+
+}
+
+
+/************************************************************
+ 05. CONTAGEM DO TEMPO
+************************************************************/
+
+function iniciarRelogio(){
+
+  clearInterval(timerCodigo);
+
+  atualizarRelogio();
+
+  timerCodigo = setInterval(
+    atualizarRelogio,1000
+  );
+
+}
+
+function atualizarRelogio(){
+
+  if(telaAtual !== 2) return;
+
+  const segundos = Math.max(
+
+    0,
+
+    Math.ceil(
+      (codigoExpiraEm-Date.now())/1000
+    )
+
+  );
+
+  const minutos = Math.floor(segundos/60);
+
+  const resto = String(
+    segundos%60
+  ).padStart(2,"0");
+
+  $("tempoCodigo").textContent = segundos > 0
+
+    ? `Validade do código: ${minutos}:${resto}`
+
+    : "Código expirado. Solicite outro.";
+
+  const espera = Math.max(
+
+    0,
+
+    Math.ceil(
+      (reenvioLiberadoEm-Date.now())/1000
+    )
+
+  );
+
+  $("btnReenviar").disabled = ocupado || espera>0;
+
+  $("btnReenviar").textContent = espera>0
+
+    ? `Reenviar código em ${espera}s`
+
+    : "Reenviar código";
+
+}
+
+$("btnReenviar").addEventListener("click",()=>{
+
+  executar(
+
+    $("btnReenviar"),
+
+    "Reenviando...",
+
+    solicitarCodigo
+
+  );
+
+});
+
+$("btnVoltarCpf").addEventListener("click",()=>{
+
+  if(ocupado) return;
+
+  clearInterval(timerCodigo);
+
+  desafioAtual = "";
+
+  $("codigo").value = "";
+
+  abrirTela(1);
+
+});
+
+
+/************************************************************
+ 06. VALIDAR CÓDIGO
+************************************************************/
+
+$("codigo").addEventListener("input",e=>{
+
+  e.target.value = digitos(e.target.value).slice(0,6);
+
+});
+
+$("formCodigo").addEventListener("submit",e=>{
+
+  e.preventDefault();
+
+  executar(
+
+    $("btnValidar"),
+
+    "Validando...",
+
+    async()=>{
+
+      const codigo = digitos($("codigo").value);
+
+      if(codigo.length !== 6){
+
+        throw new Error(
+          "Informe os seis dígitos do código."
+        );
+
+      }
+
+      if(Date.now() >= codigoExpiraEm){
+
+        throw new Error(
+          "Código expirado. Solicite outro."
+        );
+
+      }
+
+      const resposta = await api(
+
+        "validar_acesso",
+
+        {
+
+          cpf:cpfAtual,
+
+          codigo:codigo,
+
+          desafio:desafioAtual
+
+        }
+
+      );
+
+      if(!resposta.token){
+
+        throw new Error(
+          "O servidor não retornou uma sessão válida."
+        );
+
+      }
+
+      tokenAtual = resposta.token;
+
+      desafioAtual = "";
+
+      $("codigo").value = "";
+
+      clearInterval(timerCodigo);
+
+      try{
+
+        await carregarProfessor();
+
+        await carregarSituacao();
+
+        if(podeEscolher()){
+
+          await prepararEscolhas();
+
+        }else{
+
+          renderizarResultado();
+
+          abrirTela(4);
+
+        }
+
+      }catch(erro){
+
+        limparSessao();
+
+        abrirTela(1);
+
+        throw erro;
+
+      }
+
+    }
+
+  );
+
+});
+
+
+/************************************************************
+ 07. CARREGAR DADOS DO PROFESSOR
+************************************************************/
+
+async function carregarProfessor(){
+
+  const resposta = await api("consultar_professor");
+
+  professorAtual = resposta.professor;
+
+  if(!professorAtual){
+
+    throw new Error(
+      "Não foi possível carregar o cadastro."
+    );
+
+  }
+
+  $("profNome").textContent =
+    professorAtual.nome || "";
+
+  $("profCodigo").textContent =
+    professorAtual.codigo ?? "";
+
+  $("profAdmissao").textContent =
+    formatarData(professorAtual.dataAdmissao);
+
+  $("profLotacao").textContent =
+    professorAtual.lotacao || "SEM LOTAÇÃO";
+
+  $("profFuncao").textContent =
+    professorAtual.funcao || "REGÊNCIA";
+
+  const retorna =
+
+    professorAtual.retornaVaga === true ||
+
+    ["SIM","TRUE","1"].includes(
+
+      String(professorAtual.retornaVaga).toUpperCase()
+
+    );
+
+  $("avisoFuncao").classList.toggle(
+    "hidden",!retorna
+  );
+
+  $("avisoFuncao").textContent = retorna
+
+    ? "Em razão da função exercida, a vaga " +
+      "confirmada retornará ao quadro de vagas " +
+      "disponíveis, mantendo sua titularidade."
+
+    : "";
+
+}
+
+
+/************************************************************
+ 08. CARREGAR VAGAS
+************************************************************/
+
+async function carregarVagas(){
+
+  const resposta = await api("listar_vagas");
+
+  if(!Array.isArray(resposta.vagas)){
+
+    throw new Error(
+      "O servidor não retornou a lista de vagas."
+    );
+
+  }
+
+  vagasAtuais = resposta.vagas;
+
+  renderizarPainelVagas();
+
+}
+
+function descricaoVaga(vaga){
+
+  return [
+
+    vaga.instituicao,
+
+    vaga.turma,
+
+    vaga.turno
+
+  ].filter(Boolean).join(" — ");
+
+}
+
+function descricaoTitular(vaga){
+
+  if(!vaga.nomeTitular) return "";
+
+  return "Vaga pertencente a: "+vaga.nomeTitular;
+
+}
+
+function renderizarPainelVagas(){
+
+  $("totalVagas").textContent =
+
+    `${vagasAtuais.length} vaga(s) para escolha`;
+
+  let html =
+
+    "<table><thead><tr>" +
+
+    "<th>Instituição</th>" +
+
+    "<th>Turma / Turno</th>" +
+
+    "<th>Situação</th>" +
+
+    "</tr></thead><tbody>";
+
+  for(const vaga of vagasAtuais){
+
+    html += `
+
+      <tr>
+
+        <td>${escapar(vaga.instituicao)}</td>
+
+        <td>
+
+          ${escapar(vaga.turma)}
+
+          <br>
+
+          <span class="muted">
+            ${escapar(vaga.turno)}
+          </span>
+
+        </td>
+
+        <td>
+
+          ${escapar(vaga.situacao || "Disponível")}
+
+          ${vaga.nomeTitular ? `
+
+            <div class="warning">
+
+              ${escapar(descricaoTitular(vaga))}
+
+            </div>
+
+          ` : ""}
+
+        </td>
+
+      </tr>
+
+    `;
+
+  }
+
+  html += "</tbody></table>";
+
+  $("vagasTableWrap").innerHTML = html;
+
+  $("syncStatus").textContent =
+
+    "Última atualização: "+
+
+    new Date().toLocaleString("pt-BR");
+
+}
+
+
+/************************************************************
+ 09. CRIAR AS TRÊS OPÇÕES
+************************************************************/
+
+function criarOpcoes(){
+
+  const instituicoes = [
+
+    ...new Set(
+
+      vagasAtuais.map(v=>v.instituicao)
+
+    )
+
+  ].filter(Boolean).sort(
+
+    (a,b)=>a.localeCompare(b,"pt-BR")
+
+  );
+
+  $("choicesWrap").innerHTML = "";
+
+  for(let i=1;i<=3;i++){
+
+    const bloco = document.createElement("div");
+
+    bloco.className = "choice";
+
+    bloco.innerHTML = `
+
+      <div class="choice-title">
+
+        ${i}ª opção de escolha
+
+      </div>
+
+      <div class="grid two">
+
+        <div>
+
+          <label for="escola${i}">
+            Instituição
+          </label>
+
+          <select id="escola${i}">
+
+            <option value="">
+              Selecione...
+            </option>
+
+            ${instituicoes.map(escola=>`
+
+              <option value="${escapar(escola)}">
+
+                ${escapar(escola)}
+
+              </option>
+
+            `).join("")}
+
+          </select>
+
+        </div>
+
+        <div>
+
+          <label for="vaga${i}">
+            Turma / Turno
+          </label>
+
+          <select id="vaga${i}" disabled>
+
+            <option value="">
+              Selecione a instituição
+            </option>
+
+          </select>
+
+        </div>
+
+      </div>
+
+      <div id="titular${i}"
+        class="warning hidden"></div>
+
+      <div id="checkWrap${i}"
+        class="check-row hidden">
+
+        <input type="checkbox" id="check${i}">
+
+        <label for="check${i}">
+
+          Declaro estar ciente da titularidade
+          desta vaga.
+
+        </label>
+
+      </div>
+
+    `;
+
+    $("choicesWrap").appendChild(bloco);
+
+    $("escola"+i).addEventListener(
+
+      "change",()=>carregarTurmas(i)
+
+    );
+
+    $("vaga"+i).addEventListener(
+
+      "change",()=>mostrarTitular(i)
+
+    );
+
+  }
+
+}
+
+function carregarTurmas(indice){
+
+  const escola = $("escola"+indice).value;
+
+  const select = $("vaga"+indice);
+
+  select.innerHTML =
+
+    '<option value="">Selecione...</option>';
+
+  select.disabled = !escola;
+
+  const vagas = vagasAtuais.filter(
+
+    v=>v.instituicao===escola
+
+  );
+
+  for(const vaga of vagas){
+
+    const opcao = document.createElement("option");
+
+    opcao.value = String(vaga.idVaga);
+
+    opcao.textContent = [
+
+      vaga.turma,
+
+      vaga.turno,
+
+      vaga.nomeTitular
+
+        ? descricaoTitular(vaga)
+
+        : ""
+
+    ].filter(Boolean).join(" — ");
+
+    select.appendChild(opcao);
+
+  }
+
+  mostrarTitular(indice);
+
+}
+
+function mostrarTitular(indice){
+
+  const id = $("vaga"+indice).value;
+
+  const vaga = vagasAtuais.find(
+
+    v=>String(v.idVaga)===id
+
+  );
+
+  const temTitular = Boolean(
+
+    vaga && vaga.nomeTitular
+
+  );
+
+  $("titular"+indice).classList.toggle(
+
+    "hidden",!temTitular
+
+  );
+
+  $("checkWrap"+indice).classList.toggle(
+
+    "hidden",!temTitular
+
+  );
+
+  $("check"+indice).checked = false;
+
+  $("titular"+indice).textContent = temTitular
+
+    ? descricaoTitular(vaga)+
+
+      ". Função: "+
+
+      (vaga.funcaoTitular || "Outra função")+
+
+      ". Disponível para escolha."
+
+    : "";
+
+}
+
+
+/************************************************************
+ 10. PREPARAR TELA DE ESCOLHAS
+************************************************************/
+
+async function prepararEscolhas(){
+
+  await carregarVagas();
+
+  criarOpcoes();
+
+  abrirTela(3);
+
+}
+
+function podeEscolher(){
+
+  if(!situacaoAtual) return false;
+
+  if(situacaoAtual.resultado) return false;
+
+  const status = String(
+
+    situacaoAtual.escolha?.situacao ||
+
+    situacaoAtual.situacao ||
+
+    professorAtual?.situacao ||
+
+    ""
+
+  ).toUpperCase();
+
+  return [
+
+    "PENDENTE",
+
+    "NOVA_ESCOLHA"
+
+  ].includes(status);
+
+}
+
+$("btnAtualizarVagas").addEventListener("click",()=>{
+
+  executar(
+
+    $("btnAtualizarVagas"),
+
+    "Atualizando...",
+
+    async()=>{
+
+      await carregarVagas();
+
+      criarOpcoes();
+
+      mensagem(
+
+        "msg3",
+
+        "Vagas atualizadas. Selecione novamente suas opções."
+
+      );
+
+    }
+
+  );
+
+});
+
+
+/************************************************************
+ 11. REGISTRAR ESCOLHAS
+************************************************************/
+
+function lerEscolhas(){
+
+  const opcoes = [];
+
+  const ciencias = {};
+
+  let encontrouVazia = false;
+
+  for(let i=1;i<=3;i++){
+
+    const escola = $("escola"+i).value;
+
+    const id = $("vaga"+i).value;
+
+    if(escola && !id){
+
+      throw new Error(
+
+        `Selecione a turma da ${i}ª opção.`
+
+      );
+
+    }
+
+    if(!id){
+
+      encontrouVazia = true;
+
+      continue;
+
+    }
+
+    if(encontrouVazia){
+
+      throw new Error(
+
+        "Preencha as opções em ordem, sem deixar espaços."
+
+      );
+
+    }
+
+    const vaga = vagasAtuais.find(
+
+      v=>String(v.idVaga)===id
+
+    );
+
+    if(!vaga){
+
+      throw new Error("Vaga inválida.");
+
+    }
+
+    if(opcoes.includes(id)){
+
+      throw new Error(
+
+        "Não é permitido repetir a mesma vaga."
+
+      );
+
+    }
+
+    if(vaga.nomeTitular){
+
+      if(!$("check"+i).checked){
+
+        throw new Error(
+
+          `Confirme a ciência de titularidade da ${i}ª opção.`
+
+        );
+
+      }
+
+      ciencias[id] = String(vaga.codigoTitular);
+
+    }
+
+    opcoes.push(id);
+
+  }
+
+  if(opcoes.length===0){
+
+    throw new Error(
+
+      "Selecione pelo menos uma opção."
+
+    );
+
+  }
+
+  return {opcoes,ciencias};
+
+}
+
+$("btnEnviar").addEventListener("click",()=>{
+
+  executar(
+
+    $("btnEnviar"),
+
+    "Registrando escolhas...",
+
+    async()=>{
+
+      const dados = lerEscolhas();
+
+      const confirmar = window.confirm(
+
+        "Confirma o envio das suas escolhas na ordem informada?"
+
+      );
+
+      if(!confirmar) return;
+
+      try{
+
+        await api("registrar_escolhas",dados);
+
+      }catch(erro){
+
+        if(!tokenAtual) throw erro;
+
+        throw new Error(
+
+          erro.message +
+
+          " Consulte sua situação antes de tentar enviar novamente."
+
+        );
+
+      }
+
+      abrirTela(4);
+
+      $("resultBox").textContent =
+
+        "Escolhas enviadas. Consultando situação...";
+
+      try{
+
+        await carregarSituacao();
+
+        renderizarResultado();
+
+        mensagem(
+
+          "msg4",
+
+          "Escolhas registradas no sistema."
+
+        );
+
+      }catch(erro){
+
+        $("resultBox").textContent =
+
+          "O servidor aceitou o envio, mas não foi " +
+
+          "possível consultar o resultado. " +
+
+          "Utilize Atualizar minha situação.";
+
+        throw erro;
+
+      }
+
+    }
+
+  );
+
+});
+
+
+/************************************************************
+ 12. CONSULTAR SITUAÇÃO
+************************************************************/
+
+async function carregarSituacao(){
+
+  situacaoAtual = await api("consultar_situacao");
+
+}
+
+function renderizarResultado(){
+
+  const dados = situacaoAtual || {};
+
+  const escolha = dados.escolha;
+
+  const resultado = dados.resultado;
+
+  const ciencia = dados.ciencia;
+
+  const status = String(
+
+    escolha?.situacao ||
+
+    dados.situacao ||
+
+    "PENDENTE"
+
+  ).toUpperCase();
+
+  $("resultadoNome").textContent =
+
+    professorAtual?.nome || "";
+
+  $("btnNovaEscolha").classList.add("hidden");
+
+  $("cienciaBox").classList.add("hidden");
+
+  $("btnImprimir").classList.add("hidden");
+
+  let html = "";
+
+  if(resultado && resultado.situacao==="CONFIRMADO"){
+
+    html = `
+
+      <div class="success">
+
+        <h3>✓ Vaga confirmada</h3>
+
+        <p>
+
+          <b>Instituição:</b>
+
+          ${escapar(resultado.instituicao)}
+
+        </p>
+
+        <p>
+
+          <b>Turma:</b>
+
+          ${escapar(resultado.turma)}
+
+        </p>
+
+        <p>
+
+          <b>Turno:</b>
+
+          ${escapar(resultado.turno || "—")}
+
+        </p>
+
+        <p>
+
+          <b>Opção atendida:</b>
+
+          ${escapar(resultado.opcaoAtendida)}
+
+        </p>
+
+        ${resultado.nomeTitular ? `
+
+          <p>
+
+            <b>Vaga pertencente a:</b>
+
+            ${escapar(resultado.nomeTitular)}
+
+          </p>
+
+        ` : ""}
+
+      </div>
+
+    `;
+
+    $("btnImprimir").classList.remove("hidden");
+
+  }else{
+
+    const mensagens = {
+
+      PENDENTE:
+
+        "Aguardando o registro ou processamento das escolhas.",
+
+      AGUARDANDO_LOTACAO:
+
+        "Aguardando a definição das escolhas dos profissionais lotados na instituição.",
+
+      AGUARDANDO_PRIORIDADE:
+
+        "Aguardando os profissionais com prioridade na classificação.",
+
+      AGUARDANDO_CIENCIA:
+
+        "É necessário confirmar a ciência de titularidade da vaga.",
+
+      NOVA_ESCOLHA:
+
+        "Não foi possível atender às opções informadas. Realize uma nova escolha.",
+
+      DESISTENTE:
+
+        "Desistência registrada.",
+
+      CONFIRMADO:
+
+        "Confirmação registrada. Atualize a consulta para visualizar os detalhes."
+
+    };
+
+    html = `
+
+      <div class="info">
+
+        <h3>${escapar(status.replace(/_/g," "))}</h3>
+
+        ${escapar(
+
+          mensagens[status] ||
+
+          "Consulte novamente para acompanhar o processamento."
+
+        )}
+
+      </div>
+
+    `;
+
+    if(escolha?.motivoEspera){
+
+      html += `
+
+        <div class="warning">
+
+          ${escapar(escolha.motivoEspera)}
+
+        </div>
+
+      `;
+
+    }
+
+    if(podeEscolher()){
+
+      $("btnNovaEscolha").classList.remove("hidden");
+
+    }
+
+  }
+
+  if(escolha?.operacaoId){
+
+    html += `
+
+      <div class="divider"></div>
+
+      <p class="muted">
+
+        <b>Protocolo:</b>
+
+        ${escapar(escolha.operacaoId)}
+
+      </p>
+
+    `;
+
+  }
+
+  if(Array.isArray(escolha?.opcoes)){
+
+    html += "<h3>Opções registradas</h3>";
+
+    escolha.opcoes.filter(Boolean).forEach((id,i)=>{
+
+      const vaga = vagasAtuais.find(
+
+        v=>String(v.idVaga)===String(id)
+
+      );
+
+      html += `
+
+        <p class="muted">
+
+          <b>${i+1}ª opção:</b>
+
+          ${escapar(
+
+            vaga ? descricaoVaga(vaga) : id
+
+          )}
+
+        </p>
+
+      `;
+
+    });
+
+  }
+
+  if(ciencia){
+
+    $("cienciaBox").classList.remove("hidden");
+
+    $("cienciaConfirmada").checked = false;
+
+    $("cienciaTexto").textContent =
+
+      `${ciencia.instituicao || ""} — `+
+
+      `${ciencia.turma || ""}. `+
+
+      `Vaga pertencente a: ${ciencia.nomeTitular || ""}.`;
+
+  }
+
+  $("resultBox").innerHTML = html;
+
+}
+
+
+/************************************************************
+ 13. CONFIRMAR CIÊNCIA DE TITULARIDADE
+************************************************************/
+
+$("btnConfirmarCiencia").addEventListener("click",()=>{
+
+  executar(
+
+    $("btnConfirmarCiencia"),
+
+    "Confirmando...",
+
+    async()=>{
+
+      if(!$("cienciaConfirmada").checked){
+
+        throw new Error(
+
+          "Marque a declaração de ciência."
+
+        );
+
+      }
+
+      const ciencia = situacaoAtual?.ciencia;
+
+      if(!ciencia){
+
+        throw new Error(
+
+          "Não há ciência pendente."
+
+        );
+
+      }
+
+      await api(
+
+        "confirmar_ciencia",
+
+        {
+
+          operacaoId:ciencia.operacaoId,
+
+          idVaga:ciencia.idVaga,
+
+          codigoTitular:ciencia.codigoTitular
+
+        }
+
+      );
+
+      await carregarSituacao();
+
+      renderizarResultado();
+
+      mensagem("msg4","Ciência registrada.");
+
+    }
+
+  );
+
+});
+
+
+/************************************************************
+ 14. NOVA ESCOLHA E ATUALIZAÇÃO
+************************************************************/
+
+$("btnNovaEscolha").addEventListener("click",()=>{
+
+  executar(
+
+    $("btnNovaEscolha"),
+
+    "Carregando vagas...",
+
+    async()=>{
+
+      await carregarSituacao();
+
+      if(!podeEscolher()){
+
+        renderizarResultado();
+
+        throw new Error(
+
+          "Sua situação não permite uma nova escolha."
+
+        );
+
+      }
+
+      await prepararEscolhas();
+
+    }
+
+  );
+
+});
+
+$("btnConsultar").addEventListener("click",()=>{
+
+  executar(
+
+    $("btnConsultar"),
+
+    "Consultando...",
+
+    async()=>{
+
+      await carregarSituacao();
+
+      renderizarResultado();
+
+      abrirTela(4);
+
+    }
+
+  );
+
+});
+
+$("btnAtualizarResultado").addEventListener("click",()=>{
+
+  executar(
+
+    $("btnAtualizarResultado"),
+
+    "Atualizando...",
+
+    async()=>{
+
+      await carregarSituacao();
+
+      renderizarResultado();
+
+      mensagem("msg4","Situação atualizada.");
+
+    }
+
+  );
+
+});
+
+
+/************************************************************
+ 15. IMPRIMIR CONSULTA
+************************************************************/
+
+$("btnImprimir").addEventListener("click",()=>{
+
+  if(ocupado || !situacaoAtual?.resultado) return;
+
+  $("printContent").innerHTML = `
+
+    <p>
+
+      <b>Professor(a):</b>
+
+      ${escapar(professorAtual?.nome)}
+
+    </p>
+
+    <p>
+
+      <b>Classificação:</b>
+
+      ${escapar(professorAtual?.codigo)}
+
+    </p>
+
+    <p>
+
+      <b>Lotação:</b>
+
+      ${escapar(professorAtual?.lotacao)}
+
+    </p>
+
+    <p>
+
+      <b>Data da consulta:</b>
+
+      ${escapar(new Date().toLocaleString("pt-BR"))}
+
+    </p>
+
+    ${$("resultBox").innerHTML}
+
+  `;
+
+  window.print();
+
+});
+
+
+/************************************************************
+ 16. ENCERRAR SESSÃO
+************************************************************/
+
+function limparSessao(){
+
+  clearInterval(timerCodigo);
+
+  tokenAtual = "";
+
+  desafioAtual = "";
+
+  cpfAtual = "";
+
+  professorAtual = null;
+
+  vagasAtuais = [];
+
+  situacaoAtual = null;
+
+  $("cpf").value = "";
+
+  $("codigo").value = "";
+
+  $("choicesWrap").innerHTML = "";
+
+  $("resultBox").innerHTML = "";
+
+  $("vagasTableWrap").innerHTML = "";
+
+  $("printContent").innerHTML = "";
+
+  $("cienciaTexto").textContent = "";
+
+  $("cienciaConfirmada").checked = false;
+
+  [
+
+    "profNome",
+
+    "profCodigo",
+
+    "profAdmissao",
+
+    "profLotacao",
+
+    "profFuncao",
+
+    "resultadoNome",
+
+    "avisoFuncao",
+
+    "totalVagas",
+
+    "syncStatus"
+
+  ].forEach(id=>{
+
+    $(id).textContent = "";
+
+  });
+
+}
+
+async function sair(){
+
+  let encerrada = true;
+
+  try{
+
+    if(tokenAtual){
+
+      await api("encerrar_sessao");
+
+    }
+
+  }catch{
+
+    encerrada = false;
+
+  }finally{
+
+    limparSessao();
+
+    abrirTela(1);
+
+    mensagem(
+
+      "msg1",
+
+      encerrada
+
+        ? "Sessão encerrada."
+
+        : "Acesso local encerrado. Não foi possível confirmar o encerramento no servidor.",
+
+      !encerrada
+
+    );
+
+  }
+
+}
+
+$("btnSair3").addEventListener("click",()=>{
+
+  executar($("btnSair3"),"Saindo...",sair);
+
+});
+
+$("btnSair4").addEventListener("click",()=>{
+
+  executar($("btnSair4"),"Saindo...",sair);
+
+});
+
+
+/************************************************************
+ 17. INICIALIZAÇÃO
+************************************************************/
+
+abrirTela(1);
+
+</script>
+
+</body>
+</html>
