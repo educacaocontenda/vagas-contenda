@@ -730,8 +730,8 @@ footer{
 
       <p class="muted">
 
-        Vagas disponibilizadas pelo sistema para
-        sua escolha. A disponibilidade não garante
+        Todas as vagas, inclusive as já ocupadas.
+        A disponibilidade não garante
         a confirmação imediata da vaga.
 
       </p>
@@ -921,6 +921,7 @@ let tokenAtual = "";
 let professorAtual = null;
 
 let vagasAtuais = [];
+let painelVagas = [];
 
 let situacaoAtual = null;
 
@@ -1441,13 +1442,18 @@ $("formCodigo").addEventListener("submit",e=>{
 
       try{
 
-        await carregarProfessor();
-
-        await carregarSituacao();
+        if(resposta.professor && resposta.situacaoInicial && Array.isArray(resposta.painelVagas)){
+          await carregarProfessor(resposta.professor);
+          situacaoAtual = resposta.situacaoInicial;
+          await carregarVagas(resposta);
+        }else{
+          await carregarProfessor();
+          await carregarSituacao();
+        }
 
         if(podeEscolher()){
 
-          await prepararEscolhas();
+          await prepararEscolhas(Array.isArray(resposta.painelVagas));
 
         }else{
 
@@ -1478,11 +1484,8 @@ $("formCodigo").addEventListener("submit",e=>{
  07. CARREGAR DADOS DO PROFESSOR
 ************************************************************/
 
-async function carregarProfessor(){
-
-  const resposta = await api("consultar_professor");
-
-  professorAtual = resposta.professor;
+async function carregarProfessor(professor){
+  professorAtual = professor || (await api("consultar_professor")).professor;
 
   if(!professorAtual){
 
@@ -1536,9 +1539,8 @@ async function carregarProfessor(){
  08. CARREGAR VAGAS
 ************************************************************/
 
-async function carregarVagas(){
-
-  const resposta = await api("listar_vagas");
+async function carregarVagas(dados){
+  const resposta = dados || await api("listar_vagas");
 
   if(!Array.isArray(resposta.vagas)){
 
@@ -1549,6 +1551,7 @@ async function carregarVagas(){
   }
 
   vagasAtuais = resposta.vagas;
+  painelVagas = resposta.painelVagas || resposta.vagas;
 
   renderizarPainelVagas();
 
@@ -1580,7 +1583,7 @@ function renderizarPainelVagas(){
 
   $("totalVagas").textContent =
 
-    `${vagasAtuais.length} vaga(s) para escolha`;
+    `${vagasAtuais.length} vaga(s) para escolha • ${painelVagas.length} no painel`;
 
   let html =
 
@@ -1594,7 +1597,7 @@ function renderizarPainelVagas(){
 
     "</tr></thead><tbody>";
 
-  for(const vaga of vagasAtuais){
+  for(const vaga of painelVagas){
 
     html += `
 
@@ -1616,7 +1619,8 @@ function renderizarPainelVagas(){
 
         <td>
 
-          ${escapar(vaga.situacao || "Disponível")}
+          <b style="color:${vaga.ocupada || vaga.selecionavel === false ? "var(--danger)" : "var(--ok)"}">${vaga.ocupada || vaga.selecionavel === false ? "INDISPONÍVEL" : "DISPONÍVEL"}</b>
+          ${vaga.nomeOcupante ? `<div>Ocupante: ${escapar(vaga.nomeOcupante)}</div>` : ""}
 
           ${vaga.nomeTitular ? `
 
@@ -1863,9 +1867,9 @@ function mostrarTitular(indice){
  10. PREPARAR TELA DE ESCOLHAS
 ************************************************************/
 
-async function prepararEscolhas(){
+async function prepararEscolhas(jaCarregadas=false){
 
-  await carregarVagas();
+  if(!jaCarregadas) await carregarVagas();
 
   criarOpcoes();
 
@@ -1911,15 +1915,27 @@ $("btnAtualizarVagas").addEventListener("click",()=>{
 
     async()=>{
 
+      const anteriores = [1,2,3].map(i => ({
+        escola: $("escola"+i).value, id: $("vaga"+i).value,
+        ciencia: $("check"+i).checked,
+        titular: String(vagasAtuais.find(v => String(v.idVaga) === $("vaga"+i).value)?.codigoTitular || "")
+      }));
       await carregarVagas();
-
       criarOpcoes();
-
+      let perdeu = false;
+      anteriores.forEach((a,j) => {
+        const i = j+1;
+        $("escola"+i).value = a.escola;
+        carregarTurmas(i);
+        $("vaga"+i).value = a.id;
+        mostrarTitular(i);
+        const v = vagasAtuais.find(v => String(v.idVaga) === a.id);
+        if(a.id && !v) perdeu = true;
+        if(v && a.ciencia && String(v.codigoTitular || "") === a.titular) $("check"+i).checked = true;
+      });
       mensagem(
-
         "msg3",
-
-        "Vagas atualizadas. Selecione novamente suas opções."
+        perdeu ? "Uma opção ficou indisponível. Revise suas escolhas." : "Vagas atualizadas. Suas opções disponíveis foram mantidas."
 
       );
 
@@ -2309,11 +2325,7 @@ function renderizarResultado(){
 
     escolha.opcoes.filter(Boolean).forEach((id,i)=>{
 
-      const vaga = vagasAtuais.find(
-
-        v=>String(v.idVaga)===String(id)
-
-      );
+      const vaga = escolha.opcoesDetalhadas?.find(v=>String(v.idVaga)===String(id)) || painelVagas.find(v=>String(v.idVaga)===String(id));
 
       html += `
 
@@ -2323,7 +2335,7 @@ function renderizarResultado(){
 
           ${escapar(
 
-            vaga ? descricaoVaga(vaga) : id
+            vaga?.turma ? descricaoVaga(vaga) : "Descrição não localizada"
 
           )}
 
@@ -2570,6 +2582,7 @@ function limparSessao(){
   professorAtual = null;
 
   vagasAtuais = [];
+  painelVagas = [];
 
   situacaoAtual = null;
 
