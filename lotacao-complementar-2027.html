@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -584,12 +583,11 @@ footer {
 
     <button id="btnImprimir"
             class="secundario principal">
-      Imprimir registro da confirmação
+      Baixar comprovante em PDF
     </button>
 
     <p style="font-size:12px">
-      A impressão desta página não substitui
-      o comprovante em PDF emitido pelo sistema.
+      Abra o PDF baixado para imprimir ou arquivar o comprovante individual.
     </p>
 
   </section>
@@ -1055,7 +1053,7 @@ function renderizarVagas(vagas) {
   vagasAtuais.forEach(vaga => {
 
     const nome =
-      vaga.instituicao ||
+      vaga.escola || vaga.instituicao ||
       vaga.escolaId;
 
     const quantidade =
@@ -1166,7 +1164,7 @@ $("formEscolha").addEventListener("submit", evento => {
     }
 
     const nome =
-      vaga.instituicao || vaga.escolaId;
+      vaga.escola || vaga.instituicao || vaga.escolaId;
 
     const autorizado = window.confirm(
       "Confirma sua lotação para 2027 em:\n\n" +
@@ -1275,7 +1273,24 @@ function renderizarResultado(p) {
 }
 
 $("btnImprimir").addEventListener("click", () => {
-  window.print();
+  executar(async () => {
+    if (!token || $("resultado").hidden) {
+      throw new Error("Acesse sua confirmação novamente.");
+    }
+    const r = await api("baixar_comprovante");
+    if (!r.pdfBase64 || !r.arquivo) {
+      throw new Error("Comprovante não disponível.");
+    }
+    const bytes = Uint8Array.from(atob(r.pdfBase64), c => c.charCodeAt(0));
+    const url = URL.createObjectURL(new Blob([bytes], {type: "application/pdf"}));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = r.arquivo;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  });
 });
 
 /* ==========================================
