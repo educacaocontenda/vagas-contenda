@@ -341,7 +341,7 @@ footer {
 </div>
 
 <div class="teste">
-  AMBIENTE DE TESTE — SEM VALIDADE OFICIAL
+  LOTAÇÃO COMPLEMENTAR — 2027
 </div>
 
 <main>
@@ -610,7 +610,7 @@ footer {
 ========================================== */
 
 const API_URL =
-   "https://script.google.com/macros/s/AKfycbwO2rcPK50O91XKYwLWfnw7P8_XbWuKFo6-m6DZ-671V7Bj1_KXq6p8jbp7u9ybwV9o/exec";
+   "COLE_AQUI_O_ENDERECO_DA_IMPLANTACAO_OFICIAL";
 
 const PAGINA = "lotacao_complementar";
 
@@ -779,12 +779,12 @@ async function consultarStatus() {
   const retorno = await api("status");
 
   if (
-    retorno.ambiente !== "TESTE" ||
+    retorno.ambiente !== "OFICIAL" ||
     retorno.sistema !== "Escolha Complementar de Lotação 2027"
   ) {
     conexaoVerificada = false;
     throw new Error(
-      "Implantação incompatível com a Lotação Complementar de teste."
+      "Implantação incompatível com a Lotação Complementar oficial."
     );
   }
 
