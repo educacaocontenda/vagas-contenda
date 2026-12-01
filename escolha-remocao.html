@@ -244,10 +244,10 @@ footer {
 
 <header>
   <div class="logos">
-    <img src="logo-prefeitura.png"
+    <img src="<?!= logoPrefeitura ?>"
          alt="Prefeitura de Contenda">
 
-    <img src="logo-secretaria.png"
+    <img src="<?!= logoSecretaria ?>"
          alt="Secretaria de Educação">
   </div>
 
@@ -295,6 +295,18 @@ footer {
   </form>
 </section>
 
+<section class="card hidden" id="screenCode">
+  <h2>Verificação de e-mail</h2>
+  <p>Informe o código de seis dígitos enviado ao e-mail cadastrado.</p>
+  <form id="formCode">
+    <label for="emailCode">Código de verificação</label>
+    <input id="emailCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required>
+    <div id="codeMsg" class="notice hidden"></div>
+    <div class="actions"><button class="primary" id="btnCode" type="submit">Validar código</button>
+    <button class="secondary" id="btnResend" type="button">Reenviar código</button>
+    <button class="secondary" id="btnBack" type="button">Voltar</button></div>
+  </form>
+</section>
 <section class="card hidden" id="screenDecision">
 
   <h2>Escolha da remoção</h2>
@@ -462,22 +474,22 @@ footer {
 <script>
 "use strict";
 
-/*
-  ENDEREÇO DO APPS SCRIPT DE HOMOLOGAÇÃO
-*/
-
-const API_URL =
-"https://script.google.com/macros/s/AKfycbxkzNX9GE6MOsRmzjIBVrDvGKQC1HF4VAeJzl9-XTG64Iw_ChDvDNGwMeBpBuz8kC3E/exec";
+/* Página hospedada no próprio Apps Script: sem URL externa. */
 
 const $ = id => document.getElementById(id);
 
+const logoPrefeituraPagina = document.querySelector('.logos img:first-child').src;
+const logoSecretariaPagina = document.querySelector('.logos img:last-child').src;
+
 let cpfAtual = "";
+let credencialAtual = "";
 let dadosAtuais = null;
 let ocupado = false;
 
 function tela(id) {
   [
     "screenCpf",
+    "screenCode",
     "screenDecision",
     "screenReceipt"
   ].forEach(nome => {
@@ -540,6 +552,7 @@ function erroApi(dados) {
     dados.motivo ||
     dados.erro ||
     dados.error ||
+    dados.codigo ||
     ""
   );
 
@@ -560,7 +573,7 @@ function erroApi(dados) {
       "Sua participação já foi finalizada.",
 
     ACESSO_NAO_AUTORIZADO:
-      "Acesso não autorizado. Procure a Secretaria.",
+      "Acesso expirado. Finalize o acesso e solicite um novo código.",
 
     PROCESSAMENTO_OCUPADO:
       "O sistema está ocupado. Tente novamente."
@@ -572,54 +585,32 @@ function erroApi(dados) {
     "Não foi possível concluir a solicitação.";
 }
 
-async function consultarApi(acao, cpf) {
-  const url = new URL(API_URL);
-
-  url.searchParams.set("page", "remocao");
-  url.searchParams.set("action", acao);
-  url.searchParams.set("cpf", cpf);
-
-  const resposta = await fetch(url, {
-    cache: "no-store",
-    redirect: "follow"
+function chamadaServidor(nome, dados) {
+  return new Promise((resolve, reject) => {
+    google.script.run
+      .withSuccessHandler(resolve)
+      .withFailureHandler(erro => reject(new Error(
+        erro && erro.message ? erro.message : String(erro)
+      )))
+      .remocaoPaginaExecutar(nome, dados);
   });
+}
 
-  if (!resposta.ok) {
-    throw new Error(
-      "Falha na comunicação com o sistema."
-    );
-  }
-
-  return await resposta.json();
+async function consultarApi(acao, cpf) {
+  return await chamadaServidor(acao, { cpf: cpf, credencial: credencialAtual });
 }
 
 async function enviarDecisao(decisao, escola) {
-  const id = "WEB_" +
-    Date.now() + "_" +
+  const id = "WEB_" + Date.now() + "_" +
     Math.random().toString(36).slice(2, 14);
-
-  const parametros = new URLSearchParams({
-    page: "remocao",
-    action: "decidir",
+  return await chamadaServidor("decidir", {
     cpf: cpfAtual,
+    credencial: credencialAtual,
+    etapa: Number(dadosAtuais.candidato.etapa),
     decisao: decisao,
     escola: escola || "",
     operacaoId: id
   });
-
-  const resposta = await fetch(API_URL, {
-    method: "POST",
-    body: parametros,
-    redirect: "follow"
-  });
-
-  if (!resposta.ok) {
-    throw new Error(
-      "Falha na comunicação com o sistema."
-    );
-  }
-
-  return await resposta.json();
 }
 
 $("cpf").addEventListener("input", evento => {
@@ -654,33 +645,12 @@ $("formCpf").addEventListener(
     mensagem("cpfMsg", "");
 
     try {
-      const verificacao = await consultarApi(
-        "verificar_inscricao",
-        cpf
-      );
-
-      if (!verificacao.ok ||
-          !verificacao.inscrito) {
-        mensagem(
-          "cpfMsg",
-          erroApi(verificacao)
-        );
-        return;
-      }
-
-      const dados = await consultarApi(
-        "escolha_inicial",
-        cpf
-      );
-
-      if (!dados.ok) {
-        mensagem("cpfMsg", erroApi(dados));
-        return;
-      }
-
+      const resposta = await chamadaServidor("enviar_codigo", {cpf});
+      if (!resposta.ok) { mensagem("cpfMsg", erroApi(resposta)); return; }
       cpfAtual = cpf;
-      mostrarSituacao(dados);
-      tela("screenDecision");
+      $("emailCode").value = "";
+      mensagem("codeMsg", resposta.mensagem, "ok");
+      tela("screenCode");
 
     } catch (erro) {
       console.error(erro);
@@ -699,6 +669,31 @@ $("formCpf").addEventListener(
     }
   }
 );
+
+$("formCode").addEventListener("submit", async evento => {
+  evento.preventDefault();
+  if (ocupado) return;
+  const codigo = $("emailCode").value.trim();
+  if (!/^\d{6}$/.test(codigo)) { mensagem("codeMsg", "Informe seis dígitos."); return; }
+  ocupado = true; $("btnCode").disabled = true;
+  try {
+    const r = await chamadaServidor("validar_codigo", {cpf: cpfAtual, codigo});
+    if (!r.ok) { mensagem("codeMsg", erroApi(r)); return; }
+    credencialAtual = r.credencial;
+    const dados = await consultarApi("escolha_inicial", cpfAtual);
+    if (!dados.ok) { mensagem("codeMsg", erroApi(dados)); return; }
+    mostrarSituacao(dados); tela("screenDecision");
+  } catch (e) { mensagem("codeMsg", "Não foi possível validar o acesso. Tente novamente."); }
+  finally { ocupado = false; $("btnCode").disabled = false; }
+});
+$("btnResend").onclick = async () => {
+  if (ocupado) return;
+  ocupado = true; $("btnResend").disabled = true;
+  try { const r = await chamadaServidor("enviar_codigo", {cpf: cpfAtual}); mensagem("codeMsg", erroApi(r), r.ok ? "ok" : "error"); }
+  catch(e) { mensagem("codeMsg", "Não foi possível reenviar o código."); }
+  finally { ocupado = false; $("btnResend").disabled = false; }
+};
+$("btnBack").onclick = () => { if (!ocupado) finalizar(); };
 
 /*
   EXIBIÇÃO DA SITUAÇÃO
@@ -1077,6 +1072,9 @@ $("btnRefresh").addEventListener(
 */
 
 function finalizar() {
+  if (ocupado) return;
+  if (credencialAtual) chamadaServidor("encerrar", {cpf: cpfAtual, credencial: credencialAtual}).catch(() => {});
+  credencialAtual = "";
   cpfAtual = "";
   dadosAtuais = null;
 
@@ -1275,7 +1273,7 @@ th {
 
 <div class="cabecalho">
   <img class="logo"
-       src="logo-prefeitura.png"
+       src="${logoPrefeituraPagina}"
        alt="Prefeitura de Contenda">
 
   <div class="instituicao">
@@ -1286,7 +1284,7 @@ th {
   </div>
 
   <img class="logo"
-       src="logo-secretaria.png"
+       src="${logoSecretariaPagina}"
        alt="Secretaria Municipal de Educação">
 </div>
 
