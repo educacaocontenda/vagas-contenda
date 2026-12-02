@@ -1739,9 +1739,7 @@ function criarOpcoes(){
 
       <div id="srm${i}" class="warning hidden">
         <p id="srmOrientacao${i}"></p>
-        <label for="srmArquivo${i}">Certificado de especialização (PDF, até 10 MB)</label>
-        <input type="file" id="srmArquivo${i}" accept="application/pdf,.pdf">
-        <p>O certificado será analisado pela Secretaria antes da confirmação da SRM.</p>
+        <p>Encaminhe o certificado de especialização em Educação Especial por e-mail à Secretaria, pelo endereço <strong>educacaocontenda2026@gmail.com</strong>. A confirmação depende da validação da documentação.</p>
       </div>
       <div id="titular${i}"
         class="warning hidden"></div>
@@ -1838,10 +1836,7 @@ function mostrarTitular(indice){
 
   const especial = vaga?.exigeCertificadoSRM === true;
   $("srm"+indice).classList.toggle("hidden", !especial);
-  $("srmOrientacao"+indice).textContent = especial ? vaga.orientacaoSRM || "Anexe o certificado de especialização em Educação Especial." : "";
-  const campo = $("srmArquivo"+indice);
-  if(campo.dataset.vaga !== id) campo.value = "";
-  campo.dataset.vaga = id;
+  $("srmOrientacao"+indice).textContent = especial ? "É obrigatório apresentar certificado de pós-graduação em nível de especialização em Educação Especial, conforme a Deliberação nº 02/2016 – CEE, art. 32, e a Lei Complementar Municipal nº 032, de 21 de maio de 2025." : "";
   const temTitular = Boolean(
 
     vaga && vaga.nomeTitular
@@ -1931,7 +1926,6 @@ $("btnAtualizarVagas").addEventListener("click",()=>{
 
       const anteriores = [1,2,3].map(i => ({
         escola: $("escola"+i).value, id: $("vaga"+i).value,
-        arquivo: $("srmArquivo"+i).files[0],
         ciencia: $("check"+i).checked,
         titular: String(vagasAtuais.find(v => String(v.idVaga) === $("vaga"+i).value)?.codigoTitular || "")
       }));
@@ -1945,9 +1939,7 @@ $("btnAtualizarVagas").addEventListener("click",()=>{
         $("vaga"+i).value = a.id;
         mostrarTitular(i);
         const v = vagasAtuais.find(v => String(v.idVaga) === a.id);
-        if(v?.exigeCertificadoSRM && a.arquivo){
-          try { const dt = new DataTransfer(); dt.items.add(a.arquivo); $("srmArquivo"+i).files = dt.files; } catch(e) { perdeu = true; }
-        }
+
         if(a.id && !v) perdeu = true;
         if(v && a.ciencia && String(v.codigoTitular || "") === a.titular) $("check"+i).checked = true;
       });
@@ -2077,21 +2069,6 @@ $("btnEnviar").addEventListener("click",()=>{
     async()=>{
 
       const dados = lerEscolhas();
-      const especiais = dados.opcoes.map((id,i)=>({id,i:i+1,v:vagasAtuais.find(v=>String(v.idVaga)===id)})).filter(x=>x.v?.exigeCertificadoSRM === true);
-      if(especiais.length > 1) throw new Error("Selecione apenas uma opção de SRM.");
-      if(especiais.length){
-        const {id,i} = especiais[0];
-        const arquivo = $("srmArquivo"+i).files[0];
-        if(!arquivo || arquivo.size > 10*1024*1024 || arquivo.size < 5) throw new Error("Anexe um PDF de até 10 MB para a SRM.");
-        if(await arquivo.slice(0,5).text() !== "%PDF-") throw new Error("O certificado deve ser um PDF válido.");
-        const base64 = await new Promise((resolve,reject)=>{
-          const leitor = new FileReader();
-          leitor.onload = ()=>resolve(String(leitor.result).split(",")[1]);
-          leitor.onerror = ()=>reject(new Error("Não foi possível ler o certificado."));
-          leitor.readAsDataURL(arquivo);
-        });
-        dados.certificadoSRM = {vagaId:id,opcao:i,base64};
-      }
 
       const confirmar = window.confirm(
 
@@ -2274,17 +2251,9 @@ function renderizarResultado(){
 
         "Aguardando a definição das escolhas dos profissionais lotados na instituição.",
 
-      
-AGUARDANDO_PRIORIDADE:
+      AGUARDANDO_PRIORIDADE:
 
-  String(escolha?.motivoEspera || "").startsWith(
-    "SRM: aguardando validação"
-  )
-
-    ? "Suas escolhas foram registradas. A confirmação da SRM depende da validação do certificado pela Secretaria e da conferência da data de admissão."
-
-    : "Aguardando os profissionais com prioridade na classificação.",
-
+        "Aguardando os profissionais com prioridade na classificação.",
 
       AGUARDANDO_CIENCIA:
 
