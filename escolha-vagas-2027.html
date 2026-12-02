@@ -2066,7 +2066,32 @@ $("btnEnviar").addEventListener("click",()=>{
 
     async()=>{
 
-      const dados = lerEscolhas();
+      const agora = Date.now();
+
+const abertura = new Date(
+  "2026-12-02T07:00:00-03:00"
+).getTime();
+
+const encerramento = new Date(
+  "2026-12-02T12:00:00-03:00"
+).getTime();
+
+if (agora < abertura) {
+  throw new Error(
+    "O período de escolha de vagas ainda não foi iniciado. " +
+    "As escolhas estarão disponíveis a partir das 07h00 " +
+    "do dia 02/12/2026."
+  );
+}
+
+if (agora >= encerramento) {
+  throw new Error(
+    "O período de escolha de vagas foi encerrado às 12h00 " +
+    "do dia 02/12/2026. Consulte sua situação no sistema."
+  );
+}
+
+const dados = lerEscolhas();
 
       const confirmar = window.confirm(
 
