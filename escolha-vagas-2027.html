@@ -2066,32 +2066,14 @@ $("btnEnviar").addEventListener("click",()=>{
 
     async()=>{
 
-      const agora = Date.now();
+      await carregarSituacao();
 
-const abertura = new Date(
-  "2026-12-02T07:00:00-03:00"
-).getTime();
+      if (!podeEscolher()) {
+        throw new Error("Sua situação não permite registrar escolhas. Consulte sua situação no sistema.");
+      }
 
-const encerramento = new Date(
-  "2026-12-02T12:00:00-03:00"
-).getTime();
-
-if (agora < abertura) {
-  throw new Error(
-    "O período de escolha de vagas ainda não foi iniciado. " +
-    "As escolhas estarão disponíveis a partir das 07h00 " +
-    "do dia 02/12/2026."
-  );
-}
-
-if (agora >= encerramento) {
-  throw new Error(
-    "O período de escolha de vagas foi encerrado às 12h00 " +
-    "do dia 02/12/2026. Consulte sua situação no sistema."
-  );
-}
-
-const dados = lerEscolhas();
+      // O servidor valida o prazo e a autorização para nova escolha.
+      const dados = lerEscolhas();
 
       const confirmar = window.confirm(
 
