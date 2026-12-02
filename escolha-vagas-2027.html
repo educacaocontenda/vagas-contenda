@@ -2274,9 +2274,17 @@ function renderizarResultado(){
 
         "Aguardando a definição das escolhas dos profissionais lotados na instituição.",
 
-      AGUARDANDO_PRIORIDADE:
+      
+AGUARDANDO_PRIORIDADE:
 
-        "Aguardando os profissionais com prioridade na classificação.",
+  String(escolha?.motivoEspera || "").startsWith(
+    "SRM: aguardando validação"
+  )
+
+    ? "Suas escolhas foram registradas. A confirmação da SRM depende da validação do certificado pela Secretaria e da conferência da data de admissão."
+
+    : "Aguardando os profissionais com prioridade na classificação.",
+
 
       AGUARDANDO_CIENCIA:
 
