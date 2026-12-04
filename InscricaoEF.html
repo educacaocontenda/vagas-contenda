@@ -1,0 +1,444 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Concurso de Remoção | Contenda</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f1f5f9;
+      color: #243247;
+    }
+
+    header {
+      position: relative;
+      background: #173b65;
+      color: white;
+      text-align: center;
+      padding: 35px 170px;
+      min-height: 185px;
+    }
+
+    header h1 {
+      margin: 0 0 10px;
+      font-size: 26px;
+    }
+
+    header p {
+      margin: 5px 0;
+      font-size: 14px;
+    }
+
+    .logos {
+      position: absolute;
+      top: 50%;
+      left: 30px;
+      right: 30px;
+      transform: translateY(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .logo {
+      height: 95px;
+      width: auto;
+      max-width: 125px;
+      object-fit: contain;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 10px;
+      padding: 8px;
+    }
+
+    main {
+      max-width: 790px;
+      margin: 30px auto;
+      padding: 0 16px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 13px;
+      padding: 30px;
+      box-shadow: 0 4px 16px rgba(0,0,0,.07);
+    }
+
+    h2 {
+      margin-top: 0;
+      color: #173b65;
+      font-size: 22px;
+    }
+
+    .descricao {
+      color: #64748b;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      font-size: 17px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: .55;
+      cursor: not-allowed;
+    }
+
+    .btn-azul {
+      background: #173b65;
+      color: white;
+    }
+
+    .btn-verde {
+      background: #167347;
+      color: white;
+    }
+
+    .btn-cinza {
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .botoes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .dados {
+      display: grid;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .campo {
+      background: #f8fafc;
+      padding: 13px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .campo span {
+      display: block;
+      font-size: 12px;
+      color: #64748b;
+      margin-bottom: 5px;
+    }
+
+    .campo strong {
+      font-size: 15px;
+      overflow-wrap: anywhere;
+    }
+
+    .pergunta {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 17px;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .mensagem {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 9px;
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    .sucesso {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .erro {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .aviso {
+      background: #eff6ff;
+      color: #1e40af;
+    }
+
+    .oculto {
+      display: none !important;
+    }
+
+    .centro {
+      text-align: center;
+    }
+
+    .resultado {
+      padding: 20px 0;
+      text-align: center;
+    }
+
+    .resultado h2 {
+      font-size: 24px;
+    }
+
+    .resultado p {
+      line-height: 1.7;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #64748b;
+      font-size: 12px;
+    }
+
+    @media (max-width: 650px) {
+      header {
+        padding: 20px 15px;
+      }
+
+      .logos {
+        position: static;
+        transform: none;
+        margin-bottom: 15px;
+      }
+
+      .logo {
+        height: 75px;
+        max-width: 100px;
+      }
+
+      .card {
+        padding: 22px;
+      }
+
+      .botoes {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logos">
+    <img class="logo" onerror="this.style.visibility='hidden'"
+         src="<?= logoPrefeitura ?>"
+         alt="Prefeitura Municipal de Contenda">
+
+    <img class="logo" onerror="this.style.visibility='hidden'"
+         src="<?= logoSecretaria ?>"
+         alt="Secretaria Municipal de Educação">
+  </div>
+
+  <h1>Concurso de Remoção – Ensino Fundamental</h1>
+  <p>Inscrição para participação – 2027</p>
+  <p>Secretaria Municipal de Educação, Cultura, Esporte e Turismo</p>
+  <p>Contenda - Paraná</p>
+</header>
+
+<main>
+
+  <!-- TELA 1: CONSULTA POR CPF -->
+  <section id="telaInicial" class="card">
+
+    <h2>Inscrição e Consulta</h2>
+
+    <p class="descricao">
+      Para realizar sua inscrição ou consultar sua inscrição
+      no Concurso de Remoção, informe seu CPF no campo abaixo.
+    </p>
+
+    <form id="formConsulta">
+      <label for="cpf">CPF do professor</label>
+
+      <input
+        id="cpf"
+        type="text"
+        inputmode="numeric"
+        maxlength="14"
+        autocomplete="off"
+        placeholder="000.000.000-00"
+        required
+      >
+
+      <button
+        id="btnConsultar"
+        class="btn-azul"
+        type="submit">
+        Continuar
+      </button>
+    </form>
+
+    <div id="mensagemConsulta"
+         class="mensagem erro oculto"></div>
+
+  </section>
+   
+<!-- TELA 2: DADOS E DECISÃO -->
+  <section id="telaDados" class="card oculto">
+
+    <h2>Dados do professor</h2>
+
+    <p class="descricao">
+      Confira atentamente as informações apresentadas.
+    </p>
+
+    <div class="dados">
+
+      <div class="campo">
+        <span>Código de classificação</span>
+        <strong id="codigo">-</strong>
+      </div>
+
+      <div class="campo">
+        <span>Nome completo</span>
+        <strong id="nome">-</strong>
+      </div>
+
+      <div class="campo">
+        <span>CPF</span>
+        <strong id="cpfExibicao">-</strong>
+      </div>
+
+      <div class="campo">
+        <span>Data de admissão</span>
+        <strong id="admissao">-</strong>
+      </div>
+
+      <div class="campo">
+        <span>Lotação atual</span>
+        <strong id="lotacao">-</strong>
+      </div>
+
+    </div>
+
+    <div id="areaDecisao">
+
+      <div class="pergunta">
+        Você deseja participar do Concurso de Remoção?
+      </div>
+
+      <p class="descricao centro">
+        Ao confirmar sua participação, seus dados serão
+        registrados na relação de professores inscritos.
+        A escolha da remoção ocorrerá posteriormente, fora deste sistema.
+      </p>
+
+      <div class="botoes">
+        <button id="btnSim"
+                class="btn-verde"
+                type="button">
+          Sim, desejo participar
+        </button>
+
+        <button id="btnNao"
+                class="btn-cinza"
+                type="button">
+          Não desejo participar
+        </button>
+      </div>
+
+    </div>
+
+    <div id="areaJaInscrito" class="oculto">
+      <div class="mensagem sucesso">
+        Sua inscrição no Concurso de Remoção já está confirmada.
+      </div>
+
+      <button class="btn-azul"
+              type="button"
+              style="margin-top:20px"
+              onclick="voltarInicio()">
+        Voltar à tela inicial
+      </button>
+    </div>
+
+    <div id="mensagemDecisao"
+         class="mensagem erro oculto"></div>
+
+    <button id="btnVoltarDados"
+            class="btn-cinza"
+            type="button"
+            style="margin-top:15px"
+            onclick="voltarInicio()">
+      Voltar
+    </button>
+
+  </section>
+
+  <!-- TELA 3: RESULTADO -->
+  <section id="telaResultado" class="card oculto">
+
+    <div class="resultado">
+      <h2 id="tituloResultado">
+        Inscrição confirmada
+      </h2>
+
+      <div id="textoResultado"
+           class="mensagem sucesso"></div>
+
+      <button
+        id="btnVoltarInicio"
+        class="btn-azul"
+        type="button"
+        style="margin-top:24px"
+        onclick="voltarInicio()">
+        Voltar à tela inicial
+      </button>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  Prefeitura Municipal de Contenda
+  <p>Concurso de Remoção - Inscrição</p>
+</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+let cpfConsultado='', ocupado=false;
+function executar(acao,cpf){return new Promise((resolve,reject)=>google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).cadastroEF(acao,cpf));}
+function tela(id){['telaInicial','telaDados','telaResultado'].forEach(x=>$(x).classList.toggle('oculto',x!==id));window.scrollTo(0,0);}
+function msg(id,texto,tipo='erro'){const e=$(id);e.textContent=texto;e.className='mensagem '+tipo;}
+function limpar(id){$(id).textContent='';$(id).className='mensagem oculto';}
+function voltarInicio(){if(ocupado)return;cpfConsultado='';$('cpf').value='';['codigo','nome','cpfExibicao','admissao','lotacao'].forEach(x=>$(x).textContent='-');limpar('mensagemConsulta');limpar('mensagemDecisao');tela('telaInicial');}
+$('cpf').addEventListener('input',function(){this.value=this.value.replace(/\D/g,'').slice(0,11).replace(/^(\d{3})(\d)/,'$1.$2').replace(/^(\d{3})\.(\d{3})(\d)/,'$1.$2.$3').replace(/\.(\d{3})(\d)/,'.$1-$2');});
+$('formConsulta').addEventListener('submit',async e=>{e.preventDefault();if(ocupado)return;const cpf=$('cpf').value.replace(/\D/g,'');limpar('mensagemConsulta');if(cpf.length!==11){msg('mensagemConsulta','Informe um CPF com 11 dígitos.');return;}ocupado=true;$('btnConsultar').disabled=true;$('btnConsultar').textContent='Consultando...';try{const r=await executar('consultar',cpf);if(!r.ok){msg('mensagemConsulta',r.mensagem);return;}cpfConsultado=cpf;const c=r.candidato;Object.entries({codigo:c.codigo,nome:c.nome,cpfExibicao:c.cpf,admissao:c.dataAdmissao,lotacao:c.lotacaoAtual}).forEach(([k,v])=>$(k).textContent=v||'Não informado');limpar('mensagemDecisao');$('areaDecisao').classList.toggle('oculto',r.inscrito||!r.abertas);$('areaJaInscrito').classList.toggle('oculto',!r.inscrito);$('areaJaInscrito').querySelector('.mensagem').textContent='Sua inscrição já está confirmada. Protocolo: '+r.protocolo;if(!r.inscrito&&!r.abertas)msg('mensagemDecisao','As inscrições estão fechadas.','aviso');tela('telaDados');}catch(e){msg('mensagemConsulta','Falha na consulta. Tente novamente.');}finally{ocupado=false;$('btnConsultar').disabled=false;$('btnConsultar').textContent='Continuar';}});
+$('btnNao').onclick=()=>{if(!ocupado&&confirm('Tem certeza de que não deseja participar neste momento? Nenhuma inscrição será registrada.'))voltarInicio();};
+$('btnSim').onclick=async()=>{if(ocupado||!cpfConsultado||!confirm('Confirma sua inscrição para o Concurso de Remoção do Ensino Fundamental?'))return;ocupado=true;['btnSim','btnNao','btnVoltarDados'].forEach(x=>$(x).disabled=true);limpar('mensagemDecisao');try{const r=await executar('confirmar',cpfConsultado);if(!r.ok){msg('mensagemDecisao',r.mensagem);return;}$('textoResultado').textContent='Sua inscrição está confirmada. Protocolo: '+r.protocolo+'. A escolha da remoção ocorrerá fora deste sistema.';tela('telaResultado');cpfConsultado='';$('cpf').value='';['codigo','nome','cpfExibicao','admissao','lotacao'].forEach(x=>$(x).textContent='-');}catch(e){msg('mensagemDecisao','Não foi possível verificar o resultado. Consulte novamente seu CPF.');}finally{ocupado=false;['btnSim','btnNao','btnVoltarDados'].forEach(x=>$(x).disabled=false);}};
+</script></body></html>
