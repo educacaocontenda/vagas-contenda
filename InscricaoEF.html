@@ -432,7 +432,7 @@
 <script>
 const $=id=>document.getElementById(id);
 let cpfConsultado='', ocupado=false;
-const API_URL = https://script.google.com/macros/s/AKfycbyz8SAc1aQxrSDbV2KxbiUNASkFREGZsrvKVmtwE55Ur_RaE447ZOyvXOvy2b9VExnD/exec";
+const API_URL = "https://script.google.com/macros/s/AKfycbyz8SAc1aQxrSDbV2KxbiUNASkFREGZsrvKVmtwE55Ur_RaE447ZOyvXOvy2b9VExnD/exec";
 async function executar(acao,cpf) {
   if (!API_URL.startsWith('https://script.google.com/macros/s/') || !API_URL.endsWith('/exec')) throw new Error('Configure a URL do Apps Script.');
   const corpo = new URLSearchParams({page:'cadastro_remocao_ef',action:acao,cpf:cpf});
