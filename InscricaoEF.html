@@ -255,11 +255,11 @@
 <header>
   <div class="logos">
     <img class="logo" onerror="this.style.visibility='hidden'"
-         src="<?= logoPrefeitura ?>"
+         src="logo-prefeitura.png"
          alt="Prefeitura Municipal de Contenda">
 
     <img class="logo" onerror="this.style.visibility='hidden'"
-         src="<?= logoSecretaria ?>"
+         src="logo-secretaria.png"
          alt="Secretaria Municipal de Educação">
   </div>
 
@@ -432,7 +432,14 @@
 <script>
 const $=id=>document.getElementById(id);
 let cpfConsultado='', ocupado=false;
-function executar(acao,cpf){return new Promise((resolve,reject)=>google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).cadastroEF(acao,cpf));}
+const API_URL = "COLE_AQUI_A_NOVA_URL_EXEC";
+async function executar(acao,cpf) {
+  if (!API_URL.startsWith('https://script.google.com/macros/s/') || !API_URL.endsWith('/exec')) throw new Error('Configure a URL do Apps Script.');
+  const corpo = new URLSearchParams({page:'cadastro_remocao_ef',action:acao,cpf:cpf});
+  const resposta = await fetch(API_URL,{method:'POST',body:corpo,redirect:'follow',cache:'no-store'});
+  if (!resposta.ok) throw new Error('Falha na comunicação.');
+  return resposta.json();
+}
 function tela(id){['telaInicial','telaDados','telaResultado'].forEach(x=>$(x).classList.toggle('oculto',x!==id));window.scrollTo(0,0);}
 function msg(id,texto,tipo='erro'){const e=$(id);e.textContent=texto;e.className='mensagem '+tipo;}
 function limpar(id){$(id).textContent='';$(id).className='mensagem oculto';}
