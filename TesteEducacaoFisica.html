@@ -1,0 +1,309 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Teste - Educação Física 2027</title>
+
+<style>
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #eef3f0;
+  color: #174d35;
+}
+
+header {
+  background: #174d35;
+  color: white;
+  text-align: center;
+  padding: 30px 20px;
+}
+
+header h1 {
+  font-size: 25px;
+}
+
+main {
+  max-width: 750px;
+  margin: 35px auto;
+  padding: 25px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px #00000015;
+}
+
+button {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  margin: 12px 0;
+  border: 0;
+  border-radius: 6px;
+  background: #174d35;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+pre {
+  background: #f4f4f4;
+  padding: 20px;
+  border-radius: 6px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #222;
+}
+
+.sucesso {
+  background: #e2f3e8;
+  color: #176b38;
+  padding: 15px;
+  border-radius: 6px;
+}
+
+.erro {
+  background: #fce4e4;
+  color: #a51d1d;
+  padding: 15px;
+  border-radius: 6px;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  font-size: 13px;
+  color: #666;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+  PREFEITURA MUNICIPAL DE CONTENDA
+
+  <p>
+    SECRETARIA MUNICIPAL DE EDUCAÇÃO,
+    CULTURA, ESPORTE E TURISMO
+  </p>
+
+  <h1>EDUCAÇÃO FÍSICA 2027</h1>
+
+  <p>Diagnóstico de comunicação - V3.0</p>
+
+</header>
+
+<main>
+
+  <h2>Teste de comunicação</h2>
+
+  <p>
+    Verificação da comunicação entre
+    GitHub, Apps Script e Google Planilhas.
+  </p>
+
+  <button onclick="testar('GET')">
+    1. TESTAR CONEXÃO GET
+  </button>
+
+  <button onclick="testar('POST')">
+    2. TESTAR CONEXÃO POST
+  </button>
+
+  <h3>Resultado GET</h3>
+
+  <div id="statusGET">
+    Aguardando teste.
+  </div>
+
+  <pre id="resultadoGET">---</pre>
+
+  <h3>Resultado POST</h3>
+
+  <div id="statusPOST">
+    Aguardando teste.
+  </div>
+
+  <pre id="resultadoPOST">---</pre>
+
+</main>
+
+<footer>
+  SMECET - Contenda/PR
+  <br>
+  Sistema de Escolha de Vagas 2027
+</footer>
+
+<script>
+
+const API =
+  'https://script.google.com/macros/s/AKfycbxZpK_2stqYBooJ4eOIafN4_NPnMohyj334T7LmVyawRio-LT04rHMQaLWRcWTDby3N/exec';
+
+const VERSAO_ESPERADA = 'EF-2027-V3.0';
+
+async function testar(metodo) {
+
+  const status = document.getElementById(
+    'status' + metodo
+  );
+
+  const resultado = document.getElementById(
+    'resultado' + metodo
+  );
+
+  const botoes = document.querySelectorAll(
+    'button'
+  );
+
+  botoes.forEach(b => b.disabled = true);
+
+  status.className = '';
+  status.textContent = 'Conectando ao servidor...';
+
+  resultado.textContent = 'Aguarde...';
+
+  const controller = new AbortController();
+
+  const timeout = setTimeout(
+    () => controller.abort(),
+    30000
+  );
+
+  try {
+
+    let resposta;
+
+    if (metodo === 'GET') {
+
+      resposta = await fetch(
+        API + '?t=' + Date.now(),
+        {
+          method: 'GET',
+          redirect: 'follow',
+          cache: 'no-store',
+          signal: controller.signal
+        }
+      );
+
+    } else {
+
+      resposta = await fetch(API, {
+
+        method: 'POST',
+
+        headers: {
+          'Content-Type':
+            'text/plain;charset=UTF-8'
+        },
+
+        redirect: 'follow',
+
+        body: JSON.stringify({
+          action: 'ping'
+        }),
+
+        signal: controller.signal
+
+      });
+
+    }
+
+    if (!resposta.ok) {
+
+      throw new Error(
+        'Erro HTTP: ' + resposta.status
+      );
+
+    }
+
+    const json = await resposta.json();
+
+    resultado.textContent =
+      JSON.stringify(json, null, 2);
+
+    const dados = metodo === 'POST'
+      ? json.dados
+      : json;
+
+    if (!json.ok || !dados || !dados.ok) {
+
+      throw new Error(
+        json.mensagem || 'Resposta inválida.'
+      );
+
+    }
+
+    if (dados.versao !== VERSAO_ESPERADA) {
+
+      throw new Error(
+        'Versão incorreta: ' + dados.versao
+      );
+
+    }
+
+    if (dados.status !== 'ONLINE') {
+
+      throw new Error(
+        'Sistema não está online.'
+      );
+
+    }
+
+    if (dados.emailsHabilitados !== true) {
+
+      throw new Error(
+        'Envio de e-mails desabilitado.'
+      );
+
+    }
+
+    status.className = 'sucesso';
+
+    status.textContent =
+      'SUCESSO! Comunicação ' + metodo +
+      ' funcionando. Versão correta e ' +
+      'envio de e-mails habilitado.';
+
+  } catch (erro) {
+
+    status.className = 'erro';
+
+    status.textContent =
+      'FALHA NA COMUNICAÇÃO ' + metodo;
+
+    if (resultado.textContent === 'Aguarde...') {
+
+      resultado.textContent = '';
+
+    }
+
+    resultado.textContent +=
+      '\nErro: ' + erro.message;
+
+  } finally {
+
+    clearTimeout(timeout);
+
+    botoes.forEach(
+      b => b.disabled = false
+    );
+
+  }
+
+}
+
+</script>
+
+</body>
+</html>
