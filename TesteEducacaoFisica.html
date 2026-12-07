@@ -1,52 +1,93 @@
 
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Teste - Educação Física 2027</title>
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1">
+
+<title>Teste de Autenticação - Educação Física 2027</title>
 
 <style>
 
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
+  background: #edf3ef;
   font-family: Arial, sans-serif;
-  background: #eef3f0;
-  color: #174d35;
+  color: #194b36;
 }
 
 header {
-  background: #174d35;
+  background: #194b36;
   color: white;
-  text-align: center;
   padding: 30px 20px;
+  text-align: center;
+}
+
+header p {
+  font-size: 13px;
+  line-height: 1.6;
 }
 
 header h1 {
-  font-size: 25px;
+  font-size: 24px;
 }
 
 main {
-  max-width: 750px;
-  margin: 35px auto;
-  padding: 25px;
+  max-width: 700px;
+  margin: 30px auto;
+  padding: 15px;
+}
+
+.card {
   background: white;
+  padding: 25px;
   border-radius: 12px;
-  box-shadow: 0 4px 20px #00000015;
+  margin-bottom: 20px;
+  box-shadow: 0 3px 15px #00000010;
+}
+
+h2 {
+  font-size: 20px;
+  margin-top: 0;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin: 15px 0 8px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #a8c4b3;
+  border-radius: 7px;
+  font-size: 16px;
 }
 
 button {
-  display: block;
   width: 100%;
   padding: 15px;
-  margin: 12px 0;
-  border: 0;
-  border-radius: 6px;
-  background: #174d35;
+  margin-top: 15px;
+  background: #194b36;
   color: white;
-  font-size: 16px;
+  border: none;
+  border-radius: 7px;
+  font-size: 15px;
+  font-weight: bold;
   cursor: pointer;
+}
+
+button:hover {
+  background: #27694d;
 }
 
 button:disabled {
@@ -54,256 +95,589 @@ button:disabled {
   cursor: wait;
 }
 
-pre {
-  background: #f4f4f4;
-  padding: 20px;
-  border-radius: 6px;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  color: #222;
-}
-
 .sucesso {
-  background: #e2f3e8;
-  color: #176b38;
+  background: #dff2e5;
+  color: #176638;
   padding: 15px;
-  border-radius: 6px;
+  border-radius: 7px;
+  margin-top: 15px;
 }
 
 .erro {
   background: #fce4e4;
-  color: #a51d1d;
+  color: #a52222;
   padding: 15px;
-  border-radius: 6px;
+  border-radius: 7px;
+  margin-top: 15px;
+}
+
+.info {
+  background: #e9eff5;
+  color: #31516c;
+  padding: 15px;
+  border-radius: 7px;
+  margin-top: 15px;
+}
+
+pre {
+  background: #f4f4f4;
+  color: #333;
+  padding: 15px;
+  border-radius: 7px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 13px;
 }
 
 footer {
   text-align: center;
-  padding: 20px;
-  font-size: 13px;
-  color: #666;
+  color: #60766a;
+  font-size: 12px;
+  padding: 25px;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 </style>
+
 </head>
 
 <body>
 
 <header>
 
-  PREFEITURA MUNICIPAL DE CONTENDA
+<p>
+PREFEITURA MUNICIPAL DE CONTENDA<br>
+SECRETARIA MUNICIPAL DE EDUCAÇÃO, CULTURA,
+ESPORTE E TURISMO
+</p>
 
-  <p>
-    SECRETARIA MUNICIPAL DE EDUCAÇÃO,
-    CULTURA, ESPORTE E TURISMO
-  </p>
+<h1>ESCOLHA DE VAGAS 2027</h1>
 
-  <h1>EDUCAÇÃO FÍSICA 2027</h1>
+<h2>Professor de Educação Física</h2>
 
-  <p>Diagnóstico de comunicação - V3.0</p>
+<p>Ambiente de teste de autenticação</p>
 
 </header>
 
 <main>
 
-  <h2>Teste de comunicação</h2>
+<section class="card">
 
-  <p>
-    Verificação da comunicação entre
-    GitHub, Apps Script e Google Planilhas.
-  </p>
+<h2>1. Conferência da conexão</h2>
 
-  <button onclick="testar('GET')">
-    1. TESTAR CONEXÃO GET
-  </button>
+<button onclick="testarConexao(this)">
+TESTAR CONEXÃO COM O SERVIDOR
+</button>
 
-  <button onclick="testar('POST')">
-    2. TESTAR CONEXÃO POST
-  </button>
+<div id="msgConexao" hidden></div>
 
-  <h3>Resultado GET</h3>
+<pre id="resultadoConexao" hidden></pre>
 
-  <div id="statusGET">
-    Aguardando teste.
-  </div>
+</section>
 
-  <pre id="resultadoGET">---</pre>
 
-  <h3>Resultado POST</h3>
+<section class="card">
 
-  <div id="statusPOST">
-    Aguardando teste.
-  </div>
+<h2>2. Solicitação do código de acesso</h2>
 
-  <pre id="resultadoPOST">---</pre>
+<label for="cpf">CPF do professor</label>
+
+<input
+  id="cpf"
+  type="text"
+  inputmode="numeric"
+  maxlength="14"
+  autocomplete="off"
+  placeholder="000.000.000-00">
+
+<button onclick="solicitarCodigo(this)">
+ENVIAR CÓDIGO POR E-MAIL
+</button>
+
+<div id="msgCodigo" hidden></div>
+
+</section>
+
+
+<section class="card" id="areaValidacao" hidden>
+
+<h2>3. Validação do código</h2>
+
+<label for="codigo">Código recebido por e-mail</label>
+
+<input
+  id="codigo"
+  type="text"
+  maxlength="8"
+  autocomplete="one-time-code"
+  placeholder="Digite o código recebido">
+
+<button onclick="validarCodigo(this)">
+VALIDAR CÓDIGO DE ACESSO
+</button>
+
+<div id="msgValidacao" hidden></div>
+
+</section>
+
+
+<section class="card" id="areaProfessor" hidden>
+
+<h2>4. Professor autenticado</h2>
+
+<div id="dadosProfessor"></div>
+
+<button onclick="consultarEstado(this)">
+CONSULTAR SITUAÇÃO DO PROFESSOR
+</button>
+
+<div id="msgEstado" hidden></div>
+
+<pre id="resultadoEstado" hidden></pre>
+
+<button onclick="sair()">
+ENCERRAR TESTE
+</button>
+
+</section>
 
 </main>
 
 <footer>
-  SMECET - Contenda/PR
-  <br>
-  Sistema de Escolha de Vagas 2027
+
+Prefeitura Municipal de Contenda – Paraná<br>
+
+Sistema de Escolha de Vagas 2027<br>
+
+Ambiente de teste – V3.0
+
 </footer>
+
 
 <script>
 
 const API =
-  'https://script.google.com/macros/s/AKfycbxZpK_2stqYBooJ4eOIafN4_NPnMohyj334T7LmVyawRio-LT04rHMQaLWRcWTDby3N/exec';
+'https://script.google.com/macros/s/AKfycbxZpK_2stqYBooJ4eOIafN4_NPnMohyj334T7LmVyawRio-LT04rHMQaLWRcWTDby3N/exec';
 
-const VERSAO_ESPERADA = 'EF-2027-V3.0';
+let token = '';
+let cpfSolicitado = '';
 
-async function testar(metodo) {
+const el = id => document.getElementById(id);
 
-  const status = document.getElementById(
-    'status' + metodo
-  );
 
-  const resultado = document.getElementById(
-    'resultado' + metodo
-  );
+function mostrar(id, mensagem, tipo) {
 
-  const botoes = document.querySelectorAll(
-    'button'
-  );
+  const elemento = el(id);
 
-  botoes.forEach(b => b.disabled = true);
+  elemento.hidden = false;
 
-  status.className = '';
-  status.textContent = 'Conectando ao servidor...';
+  elemento.className = tipo;
 
-  resultado.textContent = 'Aguarde...';
+  elemento.textContent = mensagem;
 
-  const controller = new AbortController();
+}
 
-  const timeout = setTimeout(
-    () => controller.abort(),
-    30000
-  );
 
-  try {
+function mostrarJSON(id, dados) {
 
-    let resposta;
+  const elemento = el(id);
 
-    if (metodo === 'GET') {
+  elemento.hidden = false;
 
-      resposta = await fetch(
-        API + '?t=' + Date.now(),
-        {
-          method: 'GET',
-          redirect: 'follow',
-          cache: 'no-store',
-          signal: controller.signal
-        }
-      );
+  elemento.textContent =
+    JSON.stringify(dados, null, 2);
 
-    } else {
+}
 
-      resposta = await fetch(API, {
 
-        method: 'POST',
+async function chamarAPI(action, dados = {}) {
 
-        headers: {
-          'Content-Type':
-            'text/plain;charset=UTF-8'
-        },
+  const resposta = await fetch(API, {
 
-        redirect: 'follow',
+    method: 'POST',
 
-        body: JSON.stringify({
-          action: 'ping'
-        }),
+    redirect: 'follow',
 
-        signal: controller.signal
+    credentials: 'omit',
 
-      });
+    headers: {
+      'Content-Type': 'text/plain;charset=UTF-8'
+    },
 
-    }
+    body: JSON.stringify({
+      action,
+      ...dados
+    })
 
-    if (!resposta.ok) {
+  });
 
-      throw new Error(
-        'Erro HTTP: ' + resposta.status
-      );
+  if (!resposta.ok) {
 
-    }
-
-    const json = await resposta.json();
-
-    resultado.textContent =
-      JSON.stringify(json, null, 2);
-
-    const dados = metodo === 'POST'
-      ? json.dados
-      : json;
-
-    if (!json.ok || !dados || !dados.ok) {
-
-      throw new Error(
-        json.mensagem || 'Resposta inválida.'
-      );
-
-    }
-
-    if (dados.versao !== VERSAO_ESPERADA) {
-
-      throw new Error(
-        'Versão incorreta: ' + dados.versao
-      );
-
-    }
-
-    if (dados.status !== 'ONLINE') {
-
-      throw new Error(
-        'Sistema não está online.'
-      );
-
-    }
-
-    if (dados.emailsHabilitados !== true) {
-
-      throw new Error(
-        'Envio de e-mails desabilitado.'
-      );
-
-    }
-
-    status.className = 'sucesso';
-
-    status.textContent =
-      'SUCESSO! Comunicação ' + metodo +
-      ' funcionando. Versão correta e ' +
-      'envio de e-mails habilitado.';
-
-  } catch (erro) {
-
-    status.className = 'erro';
-
-    status.textContent =
-      'FALHA NA COMUNICAÇÃO ' + metodo;
-
-    if (resultado.textContent === 'Aguarde...') {
-
-      resultado.textContent = '';
-
-    }
-
-    resultado.textContent +=
-      '\nErro: ' + erro.message;
-
-  } finally {
-
-    clearTimeout(timeout);
-
-    botoes.forEach(
-      b => b.disabled = false
+    throw new Error(
+      'Erro HTTP: ' + resposta.status
     );
 
   }
+
+  const texto = await resposta.text();
+
+  let resultado;
+
+  try {
+
+    resultado = JSON.parse(texto);
+
+  } catch (erro) {
+
+    throw new Error(
+      'O servidor não retornou uma resposta JSON válida.'
+    );
+
+  }
+
+  if (resultado.ok !== true) {
+
+    throw new Error(
+      resultado.mensagem ||
+      'Não foi possível concluir a operação.'
+    );
+
+  }
+
+  if (resultado.dados?.ok === false) {
+
+    throw new Error(
+      resultado.dados.mensagem ||
+      'Operação não autorizada.'
+    );
+
+  }
+
+  return resultado;
+
+}
+
+
+async function executar(botao, funcao) {
+
+  const texto = botao.textContent;
+
+  botao.disabled = true;
+
+  botao.textContent = 'Aguarde...';
+
+  try {
+
+    await funcao();
+
+  } finally {
+
+    botao.disabled = false;
+
+    botao.textContent = texto;
+
+  }
+
+}
+
+
+async function testarConexao(botao) {
+
+  await executar(botao, async () => {
+
+    try {
+
+      const resultado =
+        await chamarAPI('ping');
+
+      const dados = resultado.dados;
+
+      mostrarJSON(
+        'resultadoConexao',
+        resultado
+      );
+
+      if (
+        dados?.status === 'ONLINE' &&
+        dados?.emailsHabilitados === true &&
+        dados?.versao === 'EF-2027-V3.0'
+      ) {
+
+        mostrar(
+          'msgConexao',
+          'SUCESSO! Servidor conectado e envio de e-mails habilitado.',
+          'sucesso'
+        );
+
+      } else {
+
+        mostrar(
+          'msgConexao',
+          'Conexão realizada. Confira a versão e as configurações.',
+          'info'
+        );
+
+      }
+
+    } catch (erro) {
+
+      mostrar(
+        'msgConexao',
+        erro.message,
+        'erro'
+      );
+
+    }
+
+  });
+
+}
+
+
+async function solicitarCodigo(botao) {
+
+  await executar(botao, async () => {
+
+    try {
+
+      const cpf = el('cpf').value
+        .replace(/\D/g, '');
+
+      if (cpf.length !== 11) {
+
+        throw new Error(
+          'Informe um CPF com 11 dígitos.'
+        );
+
+      }
+
+      token = '';
+      cpfSolicitado = '';
+
+      el('areaProfessor').hidden = true;
+      el('areaValidacao').hidden = true;
+
+      const resultado = await chamarAPI(
+        'solicitarCodigo',
+        { cpf }
+      );
+
+      cpfSolicitado = cpf;
+
+      mostrar(
+        'msgCodigo',
+        resultado.dados?.mensagem ||
+        'Solicitação realizada. Confira seu e-mail.',
+        'sucesso'
+      );
+
+      el('codigo').value = '';
+
+      el('msgValidacao').hidden = true;
+
+      el('areaValidacao').hidden = false;
+
+      el('codigo').focus();
+
+    } catch (erro) {
+
+      mostrar(
+        'msgCodigo',
+        erro.message,
+        'erro'
+      );
+
+    }
+
+  });
+
+}
+
+
+async function validarCodigo(botao) {
+
+  await executar(botao, async () => {
+
+    try {
+
+      const codigo = el('codigo').value
+        .trim()
+        .toUpperCase();
+
+      if (!cpfSolicitado) {
+
+        throw new Error(
+          'Solicite primeiro o código de acesso.'
+        );
+
+      }
+
+      if (!/^[A-F0-9]{8}$/.test(codigo)) {
+
+        throw new Error(
+          'Informe o código de 8 caracteres recebido.'
+        );
+
+      }
+
+      const resultado = await chamarAPI(
+        'validarCodigo',
+        {
+          cpf: cpfSolicitado,
+          codigo
+        }
+      );
+
+      const dados = resultado.dados;
+
+      if (!dados?.token || !dados?.estado) {
+
+        throw new Error(
+          'Resposta de autenticação incompleta.'
+        );
+
+      }
+
+      token = dados.token;
+
+      mostrar(
+        'msgValidacao',
+        'SUCESSO! Código validado.',
+        'sucesso'
+      );
+
+      apresentarProfessor(dados.estado);
+
+      el('codigo').value = '';
+
+      el('areaProfessor').hidden = false;
+
+    } catch (erro) {
+
+      mostrar(
+        'msgValidacao',
+        erro.message,
+        'erro'
+      );
+
+    }
+
+  });
+
+}
+
+
+function apresentarProfessor(dados) {
+
+  const area = el('dadosProfessor');
+
+  area.replaceChildren();
+
+  function linha(texto) {
+
+    const p = document.createElement('p');
+
+    p.textContent = texto;
+
+    area.appendChild(p);
+
+  }
+
+  linha('Professor(a): ' + dados.nome);
+
+  linha('Etapa atual: ' + dados.etapa);
+
+  linha(
+    'Registros ativos: ' +
+    (dados.registros || []).length
+  );
+
+  (dados.registros || []).forEach(registro => {
+
+    linha(
+      'Código: ' + registro.codigo +
+      ' | Prioridade pelo código: ' +
+      registro.prioridade
+    );
+
+    linha(
+      'Pode manifestar interesse em substituição: ' +
+      (registro.podeManifestarInteresse
+        ? 'SIM'
+        : 'NÃO')
+    );
+
+  });
+
+  linha(dados.mensagem || '');
+
+}
+
+
+async function consultarEstado(botao) {
+
+  await executar(botao, async () => {
+
+    try {
+
+      if (!token) {
+
+        throw new Error(
+          'Sessão inválida.'
+        );
+
+      }
+
+      const resultado = await chamarAPI(
+        'estado',
+        { token }
+      );
+
+      apresentarProfessor(
+        resultado.dados
+      );
+
+      mostrarJSON(
+        'resultadoEstado',
+        resultado.dados
+      );
+
+      mostrar(
+        'msgEstado',
+        'SUCESSO! Sessão e consulta do professor funcionando.',
+        'sucesso'
+      );
+
+    } catch (erro) {
+
+      mostrar(
+        'msgEstado',
+        erro.message,
+        'erro'
+      );
+
+    }
+
+  });
+
+}
+
+
+function sair() {
+
+  token = '';
+
+  cpfSolicitado = '';
+
+  location.reload();
 
 }
 
 </script>
 
 </body>
+
 </html>
