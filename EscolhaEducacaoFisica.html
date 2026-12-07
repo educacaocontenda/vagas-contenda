@@ -2,152 +2,1492 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escolha de Vagas – Educação Física 2027</title>
 
-  <meta charset="UTF-8">
+<style>
+:root {
+  --verde: #174d35;
+  --verde2: #28754f;
+  --fundo: #f1f5f3;
+  --borda: #d4dfd8;
+  --texto: #26352d;
+}
 
-  <meta name="viewport"
-        content="width=device-width, initial-scale=1">
+* {
+  box-sizing: border-box;
+}
 
-  <title>Escolha Educação Física 2027</title>
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+  line-height: 1.5;
+}
 
-  <style>
+header {
+  background: var(--verde);
+  color: white;
+  text-align: center;
+  padding: 28px 15px;
+}
 
-    * {
-      box-sizing: border-box;
-    }
+header p {
+  margin: 5px;
+  font-size: 13px;
+}
 
-    body {
-      margin: 0;
-      background: #f0f4f2;
-      font-family: Arial, Helvetica, sans-serif;
-      color: #26352d;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
+header h1 {
+  margin: 18px 0 4px;
+  font-size: 26px;
+}
 
-    .card {
-      width: 100%;
-      max-width: 650px;
-      background: white;
-      border-radius: 16px;
-      padding: 35px;
-      text-align: center;
-      box-shadow: 0 5px 25px rgba(0,0,0,.10);
-      border-top: 7px solid #174d35;
-    }
+header h2 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: normal;
+}
 
-    .institucional {
-      font-size: 13px;
-      line-height: 1.6;
-      font-weight: bold;
-      color: #174d35;
-    }
+main {
+  max-width: 850px;
+  margin: 25px auto;
+  padding: 0 15px;
+}
 
-    h1 {
-      color: #174d35;
-      font-size: 27px;
-      margin-bottom: 5px;
-    }
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  border: 1px solid var(--borda);
+  margin-bottom: 20px;
+  box-shadow: 0 3px 12px rgba(0,0,0,.05);
+}
 
-    h2 {
-      font-size: 21px;
-      color: #28754f;
-      margin-top: 5px;
-    }
+.login {
+  max-width: 480px;
+  margin: auto;
+}
 
-    p {
-      line-height: 1.6;
-    }
+h2, h3 {
+  color: var(--verde);
+  margin-top: 0;
+}
 
-    .botao {
-      display: block;
-      padding: 16px;
-      margin-top: 25px;
-      background: #174d35;
-      color: white;
-      border-radius: 8px;
-      text-decoration: none;
-      font-size: 17px;
-      font-weight: bold;
-    }
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: bold;
+  margin: 15px 0 6px;
+}
 
-    .botao:hover {
-      background: #28754f;
-    }
+input, select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #b9cbbf;
+  border-radius: 7px;
+  font-size: 16px;
+  background: white;
+}
 
-    .orientacao {
-      background: #edf4ef;
-      border-radius: 8px;
-      padding: 15px;
-      margin-top: 20px;
-      font-size: 14px;
-    }
+button {
+  width: 100%;
+  background: var(--verde);
+  color: white;
+  border: 0;
+  border-radius: 7px;
+  padding: 13px;
+  margin-top: 14px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
 
-    footer {
-      margin-top: 25px;
-      font-size: 12px;
-      color: #647168;
-    }
+button:hover {
+  background: var(--verde2);
+}
 
-  </style>
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
 
+.secundario {
+  background: #e5eee8;
+  color: var(--verde);
+}
+
+.secundario:hover {
+  background: #d4e5d9;
+}
+
+.imprimir {
+  background: #285a78;
+}
+
+.oculto {
+  display: none !important;
+}
+
+.mensagem {
+  padding: 14px;
+  border-radius: 7px;
+  margin: 15px 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.info {
+  background: #e8f0f7;
+  color: #294f6c;
+}
+
+.sucesso {
+  background: #e3f3e8;
+  color: #17613a;
+}
+
+.erro {
+  background: #fce8e8;
+  color: #a82424;
+}
+
+.aviso {
+  background: #fff5d8;
+  color: #856404;
+}
+
+.etapa {
+  padding: 15px;
+  background: #e5eee8;
+  color: var(--verde);
+  font-weight: bold;
+  text-align: center;
+  border-radius: 8px;
+}
+
+.registro {
+  border-top: 5px solid var(--verde);
+}
+
+.codigo {
+  display: inline-block;
+  background: #e5eee8;
+  color: var(--verde);
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.resultado {
+  background: #edf7ef;
+  border-left: 5px solid var(--verde2);
+  padding: 15px;
+  margin: 15px 0;
+  border-radius: 5px;
+}
+
+.recibo {
+  border: 1px dashed #9bad9f;
+  border-radius: 8px;
+  padding: 18px;
+  margin-top: 15px;
+  overflow-wrap: anywhere;
+}
+
+.recibo p {
+  margin: 7px 0;
+  font-size: 14px;
+}
+
+.menor {
+  font-size: 13px;
+  color: #66756c;
+}
+
+footer {
+  text-align: center;
+  color: #647168;
+  font-size: 12px;
+  padding: 30px 15px;
+}
+
+#conexao {
+  text-align: center;
+  font-size: 12px;
+  margin-bottom: 15px;
+}
+
+#carregando {
+  position: fixed;
+  inset: 0;
+  background: rgba(255,255,255,.92);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.spinner {
+  width: 45px;
+  height: 45px;
+  border: 5px solid #dce9df;
+  border-top-color: var(--verde);
+  border-radius: 50%;
+  animation: girar 1s linear infinite;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media(max-width:600px) {
+  header h1 {
+    font-size: 21px;
+  }
+
+  .card {
+    padding: 18px;
+  }
+}
+
+@media print {
+  body > * {
+    display: none !important;
+  }
+
+  body > #areaImpressao {
+    display: block !important;
+    background: white;
+    color: black;
+    padding: 10px;
+  }
+
+  @page {
+    size: A4;
+    margin: 15mm;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <main class="card">
+<header>
+  <p>PREFEITURA MUNICIPAL DE CONTENDA</p>
 
-    <div class="institucional">
+  <p>
+    SECRETARIA MUNICIPAL DE EDUCAÇÃO,
+    CULTURA, ESPORTE E TURISMO
+  </p>
 
-      PREFEITURA MUNICIPAL DE CONTENDA
+  <h1>ESCOLHA DE VAGAS 2027</h1>
+  <h2>Professor de Educação Física</h2>
+</header>
 
-      <br>
+<main>
 
-      SECRETARIA MUNICIPAL DE EDUCAÇÃO,
-      CULTURA, ESPORTE E TURISMO
+  <div id="conexao">
+    Verificando conexão com o sistema...
+  </div>
 
-    </div>
+  <div id="mensagem" class="mensagem oculto"></div>
 
-    <h1>ESCOLHA DE VAGAS 2027</h1>
+  <!-- TELA DE LOGIN -->
 
-    <h2>Professor de Educação Física</h2>
+  <section id="telaLogin" class="card login">
+
+    <h2>Acesso do professor</h2>
 
     <p>
-      Sistema destinado à escolha de vagas
-      de lotação e substituição dos professores
-      de Educação Física da Rede Municipal de Ensino.
+      Informe seu CPF para receber o código de
+      acesso no e-mail cadastrado junto à Secretaria.
     </p>
 
-    <a class="botao"
-       href="https://script.google.com/macros/s/AKfycby4ERA7UB9jk2P-v9Mb2FlUEv5CfIfZ3I39kuGS9ZXx3n5pJI4jQj-2S5UotEnFdNsSZA/exec">
+    <label for="cpf">CPF</label>
 
-      ACESSAR SISTEMA DE ESCOLHA
+    <input
+      id="cpf"
+      type="text"
+      maxlength="14"
+      inputmode="numeric"
+      autocomplete="off"
+      placeholder="000.000.000-00">
 
-    </a>
+    <button id="btnCodigo" onclick="solicitarCodigo()">
+      Enviar código de acesso
+    </button>
 
-    <div class="orientacao">
+    <div id="campoCodigo" class="oculto">
 
-      Para acessar o sistema, informe seu CPF
-      e utilize o código de verificação encaminhado
-      ao e-mail cadastrado junto à Secretaria
-      Municipal de Educação.
+      <label for="codigoAcesso">
+        Código recebido por e-mail
+      </label>
+
+      <input
+        id="codigoAcesso"
+        type="text"
+        maxlength="8"
+        autocomplete="one-time-code"
+        placeholder="Digite o código">
+
+      <button onclick="entrar()">
+        Acessar sistema
+      </button>
+
+      <button
+        class="secundario"
+        onclick="solicitarCodigo()">
+
+        Reenviar código
+
+      </button>
 
     </div>
 
-    <footer>
+    <p class="menor">
+      O código será encaminhado exclusivamente
+      ao e-mail cadastrado pela Secretaria Municipal
+      de Educação.
+    </p>
 
-      Prefeitura Municipal de Contenda – Paraná
+  </section>
 
+  <!-- ÁREA DO PROFESSOR -->
+
+  <section id="telaProfessor" class="oculto">
+
+    <div class="card">
+
+      <h2 id="nomeProfessor"></h2>
+
+      <div id="etapaAtual" class="etapa"></div>
+
+      <div id="orientacaoEtapa" class="mensagem info"></div>
+
+      <button
+        class="secundario"
+        onclick="carregarEstado()">
+
+        Atualizar situação
+
+      </button>
+
+    </div>
+
+    <div id="registros"></div>
+
+    <button class="secundario" onclick="sair()">
+      Sair do sistema
+    </button>
+
+  </section>
+
+</main>
+
+<div id="carregando" class="oculto">
+  <div class="spinner"></div>
+  <p id="textoCarregando">Aguarde...</p>
+</div>
+
+<div id="areaImpressao" class="oculto"></div>
+
+<footer>
+  Prefeitura Municipal de Contenda – Paraná
+  <br>
+  Secretaria Municipal de Educação,
+  Cultura, Esporte e Turismo
+  <br>
+  Sistema de Escolha de Vagas 2027
+</footer>
+
+<script>
+
+/**************************************************
+ * 01. CONFIGURAÇÃO DA COMUNICAÇÃO COM APPS SCRIPT
+ **************************************************/
+
+const API =
+  'https://script.google.com/macros/s/AKfycby4ERA7UB9jk2P-v9Mb2FlUEv5CfIfZ3I39kuGS9ZXx3n5pJI4jQj-2S5UotEnFdNsSZA/exec';
+
+let token = '';
+let estadoAtual = null;
+
+const $ = id => document.getElementById(id);
+
+
+/**************************************************
+ * 02. COMUNICAÇÃO GITHUB / APPS SCRIPT
+ **************************************************/
+
+async function api(acao, dados = {}) {
+
+  const resposta = await fetch(API, {
+
+    method: 'POST',
+
+    headers: {
+      'Content-Type': 'text/plain;charset=UTF-8'
+    },
+
+    redirect: 'follow',
+
+    credentials: 'omit',
+
+    body: JSON.stringify({
+      ...dados,
+      action: acao
+    })
+
+  });
+
+  if (!resposta.ok) {
+    throw new Error(
+      'Falha de comunicação: HTTP ' + resposta.status
+    );
+  }
+
+  const texto = await resposta.text();
+
+  let json;
+
+  try {
+    json = JSON.parse(texto);
+  } catch {
+    throw new Error(
+      'O servidor retornou uma resposta inválida. ' +
+      'Confira a implantação do Apps Script.'
+    );
+  }
+
+  if (!json.ok) {
+
+    throw new Error(
+      json.mensagem ||
+      'Não foi possível concluir a solicitação.'
+    );
+
+  }
+
+  return json.dados;
+
+}
+
+
+/**************************************************
+ * 03. TESTAR CONEXÃO
+ **************************************************/
+
+async function testarConexao() {
+
+  $('btnCodigo').disabled = true;
+
+  try {
+
+    await api('ping');
+
+    $('conexao').textContent =
+      '● Sistema conectado';
+
+    $('conexao').style.color = '#28754f';
+
+    $('btnCodigo').disabled = false;
+
+  } catch (erro) {
+
+    $('conexao').textContent =
+      '● Falha de comunicação com o sistema';
+
+    $('conexao').style.color = '#a82424';
+
+    mensagem(erro.message, 'erro');
+
+  }
+
+}
+
+
+/**************************************************
+ * 04. FUNÇÕES AUXILIARES
+ **************************************************/
+
+function escapar(valor) {
+
+  return String(valor ?? '')
+
+    .replace(/&/g, '&amp;')
+
+    .replace(/</g, '&lt;')
+
+    .replace(/>/g, '&gt;')
+
+    .replace(/"/g, '&quot;')
+
+    .replace(/'/g, '&#39;');
+
+}
+
+function cpfLimpo() {
+
+  return $('cpf').value.replace(/\D/g, '');
+
+}
+
+function carregando(ativo, texto = 'Aguarde...') {
+
+  $('textoCarregando').textContent = texto;
+
+  $('carregando').classList.toggle(
+    'oculto', !ativo
+  );
+
+}
+
+function mensagem(texto, tipo = 'info') {
+
+  $('mensagem').textContent = texto;
+
+  $('mensagem').className =
+    'mensagem ' + tipo;
+
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+
+}
+
+function limparMensagem() {
+
+  $('mensagem').textContent = '';
+
+  $('mensagem').className =
+    'mensagem oculto';
+
+}
+
+function nomeEtapa(etapa) {
+
+  const nomes = {
+
+    FECHADO:
+      'Escolhas ainda não abertas',
+
+    LOTACAO:
+      '1ª etapa – Escolha de lotação',
+
+    LOTACAO_CONCLUIDA:
+      'Lotação concluída',
+
+    SUBSTITUICAO:
+      '2ª etapa – Escolha de substituição',
+
+    ENCERRADO:
+      'Processo encerrado'
+
+  };
+
+  return nomes[etapa] || etapa;
+
+}
+
+
+/**************************************************
+ * 05. MÁSCARA DO CPF
+ **************************************************/
+
+$('cpf').addEventListener('input', function() {
+
+  let v = this.value
+    .replace(/\D/g, '')
+    .slice(0, 11);
+
+  v = v.replace(/(\d{3})(\d)/, '$1.$2');
+
+  v = v.replace(/(\d{3})(\d)/, '$1.$2');
+
+  v = v.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+
+  this.value = v;
+
+});
+
+
+/**************************************************
+ * 06. SOLICITAR CÓDIGO DE ACESSO
+ **************************************************/
+
+async function solicitarCodigo() {
+
+  limparMensagem();
+
+  const cpf = cpfLimpo();
+
+  if (cpf.length !== 11) {
+
+    mensagem('Informe o CPF completo.', 'erro');
+
+    return;
+
+  }
+
+  carregando(true, 'Enviando código de acesso...');
+
+  try {
+
+    await api('solicitarCodigo', { cpf });
+
+    $('campoCodigo').classList.remove('oculto');
+
+    $('codigoAcesso').value = '';
+
+    $('codigoAcesso').focus();
+
+    mensagem(
+      'Código enviado ao e-mail cadastrado.',
+      'sucesso'
+    );
+
+  } catch (erro) {
+
+    mensagem(erro.message, 'erro');
+
+  } finally {
+
+    carregando(false);
+
+  }
+
+}
+
+
+/**************************************************
+ * 07. VALIDAR CÓDIGO
+ **************************************************/
+
+async function entrar() {
+
+  limparMensagem();
+
+  const cpf = cpfLimpo();
+
+  const codigo = $('codigoAcesso')
+    .value.trim().toUpperCase();
+
+  if (cpf.length !== 11 || !codigo) {
+
+    mensagem(
+      'Informe o CPF e o código recebido.',
+      'erro'
+    );
+
+    return;
+
+  }
+
+  carregando(true, 'Validando acesso...');
+
+  try {
+
+    const resposta = await api('entrar', {
+      cpf,
+      codigo
+    });
+
+    token = typeof resposta === 'string'
+      ? resposta
+      : resposta?.token;
+
+    if (!token) {
+      throw new Error('Sessão não recebida.');
+    }
+
+    await carregarEstado();
+
+  } catch (erro) {
+
+    mensagem(erro.message, 'erro');
+
+  } finally {
+
+    carregando(false);
+
+  }
+
+}
+
+
+/**************************************************
+ * 08. CONSULTAR SITUAÇÃO DO PROFESSOR
+ **************************************************/
+
+async function carregarEstado() {
+
+  if (!token) {
+    return;
+  }
+
+  carregando(true, 'Consultando suas escolhas...');
+
+  try {
+
+    estadoAtual = await api('estado', { token });
+
+    if (!estadoAtual ||
+        !Array.isArray(estadoAtual.registros)) {
+
+      throw new Error(
+        'Dados do professor não recebidos.'
+      );
+
+    }
+
+    $('telaLogin').classList.add('oculto');
+
+    $('telaProfessor').classList.remove('oculto');
+
+    renderizarEstado();
+
+  } catch (erro) {
+
+    mensagem(erro.message, 'erro');
+
+  } finally {
+
+    carregando(false);
+
+  }
+
+}
+
+
+/**************************************************
+ * 09. APRESENTAR ETAPA ATUAL
+ **************************************************/
+
+function renderizarEstado() {
+
+  const dados = estadoAtual;
+
+  $('nomeProfessor').textContent = dados.nome;
+
+  $('etapaAtual').textContent =
+    nomeEtapa(dados.etapa);
+
+  const orientacoes = {
+
+    FECHADO:
+      'Aguarde a abertura das escolhas pela Secretaria.',
+
+    LOTACAO:
+      'Selecione suas opções de lotação em ordem de preferência.',
+
+    LOTACAO_CONCLUIDA:
+      'Todas as lotações foram definidas. Aguarde a liberação da substituição.',
+
+    SUBSTITUICAO:
+      'A escolha de substituição está disponível para os professores elegíveis.',
+
+    ENCERRADO:
+      'Processo encerrado. Consulte seus resultados e comprovantes.'
+
+  };
+
+  let texto = orientacoes[dados.etapa] || '';
+
+  if (dados.registros.length > 1) {
+
+    texto +=
+      '\n\nForam identificados ' +
+      dados.registros.length +
+      ' registros ativos vinculados ao seu CPF.' +
+      '\nCada registro possui escolha de lotação independente.' +
+      '\nNão se aplica a escolha de substituição.';
+
+  }
+
+  $('orientacaoEtapa').textContent = texto;
+
+  renderizarRegistros();
+
+}
+
+
+/**************************************************
+ * 10. REGISTROS INDIVIDUAIS
+ **************************************************/
+
+function renderizarRegistros() {
+
+  const area = $('registros');
+
+  area.replaceChildren();
+
+  estadoAtual.registros.forEach((registro, i) => {
+
+    const card = document.createElement('section');
+
+    card.className = 'card registro';
+
+    card.innerHTML = `
+
+      <span class="codigo">
+        Registro ${escapar(registro.codigo)}
+      </span>
+
+      <h3 style="margin-top:15px">
+        ${escapar(registro.nome)}
+      </h3>
+
+      <div id="resultado_${i}"></div>
+
+      <div id="escolha_${i}"></div>
+
+      <div id="recibos_${i}"></div>
+
+    `;
+
+    area.appendChild(card);
+
+    renderizarResultados(registro, i);
+
+    renderizarEscolha(registro, i);
+
+    renderizarRecibos(registro, i);
+
+  });
+
+}
+
+
+/**************************************************
+ * 11. RESULTADOS CONFIRMADOS
+ **************************************************/
+
+function renderizarResultados(registro, i) {
+
+  const area = $('resultado_' + i);
+
+  (registro.resultados || []).forEach(r => {
+
+    if (r.situacao !== 'CONFIRMADO') {
+      return;
+    }
+
+    const div = document.createElement('div');
+
+    div.className = 'resultado';
+
+    div.innerHTML = `
+
+      <strong>
+        ${r.etapa === 'LOTACAO'
+          ? 'LOTAÇÃO CONFIRMADA'
+          : 'SUBSTITUIÇÃO CONFIRMADA'}
+      </strong>
+
+      <p>
+        Escola:
+        <strong>${escapar(r.escola)}</strong>
+      </p>
+
+      <p>
+        Código da vaga: ${escapar(r.vagaId)}
+      </p>
+
+    `;
+
+    area.appendChild(div);
+
+  });
+
+}
+
+
+/**************************************************
+ * 12. FORMULÁRIO DE ESCOLHA
+ **************************************************/
+
+function renderizarEscolha(registro, i) {
+
+  const area = $('escolha_' + i);
+
+  const etapa = estadoAtual.etapa;
+
+  if (etapa === 'SUBSTITUICAO' &&
+      registro.semSubstituicao) {
+
+    area.innerHTML = `
+
+      <div class="mensagem aviso">
+        <strong>Substituição não se aplica.</strong>
+        <br>
+        Professor com mais de um registro ativo.
+      </div>
+
+    `;
+
+    return;
+
+  }
+
+  if (!registro.disponivel) {
+
+    let texto =
+      'Não existe escolha disponível neste momento.';
+
+    const confirmado =
+      (registro.resultados || []).some(r =>
+        r.etapa === etapa &&
+        r.situacao === 'CONFIRMADO'
+      );
+
+    const possuiRecibo =
+      (registro.recibos || []).some(r =>
+        r.etapa === etapa
+      );
+
+    if (confirmado) {
+
+      texto = 'Sua vaga já foi confirmada.';
+
+    } else if (
+      possuiRecibo &&
+      ['LOTACAO','SUBSTITUICAO'].includes(etapa)
+    ) {
+
+      texto =
+        'Escolha registrada. Aguarde o processamento.';
+
+    }
+
+    area.innerHTML = `
+      <div class="mensagem info">
+        ${escapar(texto)}
+      </div>
+    `;
+
+    return;
+
+  }
+
+  const vagas = registro.vagas || [];
+
+  const quantidade = Math.min(3, vagas.length);
+
+  if (!quantidade) {
+
+    area.innerHTML = `
+      <div class="mensagem aviso">
+        Não existem vagas disponíveis.
+      </div>
+    `;
+
+    return;
+
+  }
+
+  const titulo = etapa === 'LOTACAO'
+    ? 'Escolha de lotação'
+    : 'Escolha de substituição';
+
+  let html = `
+
+    <hr>
+
+    <h3>${titulo}</h3>
+
+    <p class="menor">
+      Selecione as vagas em ordem de preferência,
+      sem repetir opções.
+    </p>
+
+  `;
+
+  for (let n = 0; n < quantidade; n++) {
+
+    html += `
+
+      <label for="opcao_${i}_${n}">
+        ${n + 1}ª opção
+      </label>
+
+      <select id="opcao_${i}_${n}">
+
+        <option value="">
+          Selecione uma vaga
+        </option>
+
+        ${vagas.map(v => `
+
+          <option value="${escapar(v.id)}">
+            ${escapar(v.nome)}
+            (${escapar(v.id)})
+          </option>
+
+        `).join('')}
+
+      </select>
+
+    `;
+
+  }
+
+  html += `
+
+    <button id="confirmar_${i}">
+      Confirmar escolha
+    </button>
+
+    <p class="menor">
+      Após confirmar, será emitido um comprovante
+      individual deste registro.
+    </p>
+
+  `;
+
+  area.innerHTML = html;
+
+  for (let n = 0; n < quantidade; n++) {
+
+    $('opcao_' + i + '_' + n)
+      .addEventListener('change', () => {
+
+        atualizarOpcoes(i, quantidade);
+
+      });
+
+  }
+
+  $('confirmar_' + i)
+    .addEventListener('click', () => {
+
+      confirmarEscolha(i, quantidade);
+
+    });
+
+}
+
+
+/**************************************************
+ * 13. IMPEDIR REPETIÇÃO DE VAGAS
+ **************************************************/
+
+function atualizarOpcoes(i, quantidade) {
+
+  const selecionadas = [];
+
+  for (let n = 0; n < quantidade; n++) {
+
+    selecionadas.push(
+      $('opcao_' + i + '_' + n).value
+    );
+
+  }
+
+  for (let n = 0; n < quantidade; n++) {
+
+    const select = $('opcao_' + i + '_' + n);
+
+    Array.from(select.options).forEach(opcao => {
+
+      opcao.disabled =
+        opcao.value !== '' &&
+        selecionadas.some((v, j) =>
+          j !== n && v === opcao.value
+        );
+
+    });
+
+  }
+
+}
+
+
+/**************************************************
+ * 14. CONFIRMAR ESCOLHA
+ **************************************************/
+
+async function confirmarEscolha(i, quantidade) {
+
+  limparMensagem();
+
+  const registro = estadoAtual.registros[i];
+
+  const opcoes = [];
+
+  for (let n = 0; n < quantidade; n++) {
+
+    const valor = $('opcao_' + i + '_' + n).value;
+
+    if (!valor) {
+
+      mensagem(
+        'Preencha todas as opções disponíveis.',
+        'erro'
+      );
+
+      return;
+
+    }
+
+    opcoes.push(valor);
+
+  }
+
+  if (new Set(opcoes).size !== opcoes.length) {
+
+    mensagem(
+      'Não é permitido repetir vagas.',
+      'erro'
+    );
+
+    return;
+
+  }
+
+  const resumo = opcoes.map((id, n) => {
+
+    const vaga = registro.vagas.find(
+      v => String(v.id) === id
+    );
+
+    return (n + 1) + 'ª opção: ' +
+      (vaga ? vaga.nome : id);
+
+  }).join('\n');
+
+  const confirmar = window.confirm(
+
+    'CONFIRMAÇÃO DE ESCOLHA\n\n' +
+
+    'Professor: ' + registro.nome +
+
+    '\nRegistro: ' + registro.codigo +
+
+    '\nEtapa: ' + nomeEtapa(estadoAtual.etapa) +
+
+    '\n\n' + resumo +
+
+    '\n\nDeseja confirmar estas opções?'
+
+  );
+
+  if (!confirmar) {
+    return;
+  }
+
+  carregando(true, 'Registrando sua escolha...');
+
+  $('confirmar_' + i).disabled = true;
+
+  try {
+
+    const resposta = await api('registrar', {
+
+      token,
+
+      codigo: registro.codigo,
+
+      opcoes
+
+    });
+
+    const protocolo =
+      typeof resposta === 'string'
+        ? resposta
+        : resposta?.protocolo || '';
+
+    mensagem(
+
+      'Escolha registrada com sucesso!' +
+
+      '\n\nProtocolo: ' + protocolo +
+
+      '\n\nSeu comprovante está disponível para consulta.',
+
+      'sucesso'
+
+    );
+
+    await carregarEstado();
+
+  } catch (erro) {
+
+    mensagem(erro.message, 'erro');
+
+  } finally {
+
+    carregando(false);
+
+    if ($('confirmar_' + i)) {
+      $('confirmar_' + i).disabled = false;
+    }
+
+  }
+
+}
+
+
+/**************************************************
+ * 15. COMPROVANTES
+ **************************************************/
+
+function htmlOpcoesRecibo(r) {
+
+  const opcoes = [
+
+    r.opcao1 || '',
+
+    r.opcao2 || '',
+
+    r.opcao3 || ''
+
+  ];
+
+  return opcoes.map((opcao, i) =>
+
+    opcao
+      ? `<p>
+           <strong>${i + 1}ª opção:</strong>
+           ${escapar(opcao)}
+         </p>`
+      : ''
+
+  ).join('');
+
+}
+
+function renderizarRecibos(registro, i) {
+
+  const area = $('recibos_' + i);
+
+  const recibos = registro.recibos || [];
+
+  if (!recibos.length) {
+    return;
+  }
+
+  const titulo = document.createElement('h3');
+
+  titulo.textContent = 'Comprovantes';
+
+  titulo.style.marginTop = '25px';
+
+  area.appendChild(titulo);
+
+  recibos.slice().reverse().forEach(r => {
+
+    const div = document.createElement('div');
+
+    div.className = 'recibo';
+
+    div.innerHTML = `
+
+      <strong>COMPROVANTE DE ESCOLHA</strong>
+
+      <p>Etapa: ${escapar(nomeEtapa(r.etapa))}</p>
+
+      <p>Rodada: ${escapar(r.rodada)}</p>
+
+      <p>Protocolo: ${escapar(r.protocolo)}</p>
+
+      ${htmlOpcoesRecibo(r)}
+
+    `;
+
+    const botao = document.createElement('button');
+
+    botao.className = 'imprimir';
+
+    botao.textContent = 'Imprimir comprovante';
+
+    botao.addEventListener('click', () => {
+
+      imprimirRecibo(registro, r);
+
+    });
+
+    div.appendChild(botao);
+
+    area.appendChild(div);
+
+  });
+
+}
+
+
+/**************************************************
+ * 16. IMPRIMIR COMPROVANTE
+ **************************************************/
+
+function imprimirRecibo(registro, r) {
+
+  const area = $('areaImpressao');
+
+  area.innerHTML = `
+
+    <div style="text-align:center">
+
+      <strong>
+        PREFEITURA MUNICIPAL DE CONTENDA
+      </strong>
+
+      <p>
+        SECRETARIA MUNICIPAL DE EDUCAÇÃO,
+        CULTURA, ESPORTE E TURISMO
+      </p>
+
+      <hr>
+
+      <h2>ESCOLHA DE VAGAS 2027</h2>
+
+      <h3>PROFESSOR DE EDUCAÇÃO FÍSICA</h3>
+
+      <h3>COMPROVANTE DE ESCOLHA</h3>
+
+    </div>
+
+    <p>
+      <strong>Professor(a):</strong>
+      ${escapar(registro.nome)}
+    </p>
+
+    <p>
+      <strong>Código do participante:</strong>
+      ${escapar(registro.codigo)}
+    </p>
+
+    <p>
+      <strong>Etapa:</strong>
+      ${escapar(nomeEtapa(r.etapa))}
+    </p>
+
+    <p>
+      <strong>Rodada:</strong>
+      ${escapar(r.rodada)}
+    </p>
+
+    <p>
+      <strong>Protocolo:</strong>
+      ${escapar(r.protocolo)}
+    </p>
+
+    <p>
+      <strong>Data do registro:</strong>
+
+      ${escapar(
+        r.dataHora ||
+        r.dataRegistro ||
+        r.dataEmissao ||
+        r.data ||
+        ''
+      )}
+
+    </p>
+
+    <hr>
+
+    <h3>OPÇÕES REGISTRADAS</h3>
+
+    ${htmlOpcoesRecibo(r)}
+
+    <hr>
+
+    <p>
+      Este comprovante certifica o registro das
+      opções de escolha no sistema. A confirmação
+      da vaga está condicionada ao processamento
+      oficial realizado pela Secretaria Municipal
+      de Educação.
+    </p>
+
+    <p style="text-align:center;margin-top:35px">
+      Documento emitido eletronicamente.
       <br>
+      Secretaria Municipal de Educação de Contenda.
+    </p>
 
-      Sistema de Escolha de Vagas 2027
+  `;
 
-    </footer>
+  area.classList.remove('oculto');
 
-  </main>
+  window.print();
+
+}
+
+window.addEventListener('afterprint', () => {
+
+  $('areaImpressao').classList.add('oculto');
+
+  $('areaImpressao').replaceChildren();
+
+});
+
+
+/**************************************************
+ * 17. ENCERRAR SESSÃO
+ **************************************************/
+
+async function sair() {
+
+  const tokenAnterior = token;
+
+  token = '';
+
+  estadoAtual = null;
+
+  $('cpf').value = '';
+
+  $('codigoAcesso').value = '';
+
+  $('campoCodigo').classList.add('oculto');
+
+  $('telaProfessor').classList.add('oculto');
+
+  $('telaLogin').classList.remove('oculto');
+
+  $('registros').replaceChildren();
+
+  $('areaImpressao').replaceChildren();
+
+  limparMensagem();
+
+  carregando(false);
+
+  if (tokenAnterior) {
+
+    try {
+
+      await api('sair', {
+        token: tokenAnterior
+      });
+
+    } catch (erro) {
+
+      console.warn(
+        'Não foi possível invalidar a sessão no servidor.'
+      );
+
+    }
+
+  }
+
+}
+
+
+/**************************************************
+ * 18. INICIALIZAÇÃO
+ **************************************************/
+
+testarConexao();
+
+</script>
 
 </body>
 </html>
