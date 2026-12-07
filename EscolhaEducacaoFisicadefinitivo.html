@@ -1,0 +1,2554 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Escolha de Vagas 2027 | Educação Física</title>
+
+<style>
+
+:root {
+  --verde: #174d35;
+  --verde-claro: #edf5ef;
+  --fundo: #f1f4f2;
+  --texto: #24352b;
+  --cinza: #68746c;
+  --borda: #dce4de;
+  --vermelho: #b42318;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--texto);
+  line-height: 1.6;
+}
+
+.container {
+  width: 100%;
+  max-width: 850px;
+  margin: 30px auto;
+  padding: 0 16px;
+}
+
+.cabecalho {
+  background: var(--verde);
+  color: white;
+  text-align: center;
+  padding: 28px 20px;
+  border-radius: 14px 14px 0 0;
+}
+
+.institucional {
+  font-size: 12px;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+}
+
+.cabecalho h1 {
+  margin: 18px 0 0;
+  font-size: 28px;
+  line-height: 1.3;
+}
+
+.cabecalho p {
+  margin: 8px 0;
+  font-size: 16px;
+}
+
+.logos {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  margin-bottom: 15px;
+}
+
+.logos img {
+  max-height: 75px;
+  max-width: 150px;
+  object-fit: contain;
+}
+
+.conteudo {
+  background: white;
+  padding: 30px;
+  border-radius: 0 0 14px 14px;
+  box-shadow: 0 5px 25px #0000000b;
+}
+
+.tela {
+  display: none;
+}
+
+.tela.ativa {
+  display: block;
+  animation: aparecer .25s ease;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h2 {
+  color: var(--verde);
+  font-size: 23px;
+  margin-top: 0;
+  line-height: 1.4;
+}
+
+h3 {
+  color: var(--verde);
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin: 15px 0 7px;
+}
+
+input[type="text"],
+input[type="tel"],
+select {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #bccac0;
+  border-radius: 8px;
+  font-size: 16px;
+  background: white;
+  color: var(--texto);
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid #7bb394;
+  border-color: var(--verde);
+}
+
+button {
+  border: 0;
+  border-radius: 8px;
+  padding: 13px 20px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.primario {
+  background: var(--verde);
+  color: white;
+}
+
+.secundario {
+  background: white;
+  border: 1px solid var(--verde);
+  color: var(--verde);
+}
+
+.botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.botoes button {
+  flex: 1;
+}
+
+.aviso {
+  background: var(--verde-claro);
+  padding: 16px;
+  border-radius: 8px;
+  margin: 18px 0;
+  font-size: 14px;
+}
+
+.aviso-amarelo {
+  background: #fff8e5;
+  color: #775714;
+  padding: 16px;
+  border-radius: 8px;
+  margin: 18px 0;
+}
+
+.erro {
+  display: none;
+  background: #fef0ee;
+  color: var(--vermelho);
+  border: 1px solid #f6c5bf;
+  padding: 13px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  white-space: pre-line;
+}
+
+.erro.visivel {
+  display: block;
+}
+
+.progresso {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.progresso span {
+  flex: 1;
+  height: 6px;
+  border-radius: 10px;
+  background: #e4e9e5;
+}
+
+.progresso span.preenchido {
+  background: var(--verde);
+}
+
+.etapa-texto {
+  font-size: 12px;
+  color: var(--cinza);
+  margin-bottom: 25px;
+}
+
+.dados-professor {
+  background: var(--verde-claro);
+  border-radius: 8px;
+  padding: 15px;
+  margin-bottom: 20px;
+}
+
+.registro {
+  border: 1px solid var(--borda);
+  padding: 18px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
+.registro button {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.opcao-radio {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  cursor: pointer;
+  margin-bottom: 10px;
+  font-weight: normal;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+  width: 19px;
+  height: 19px;
+  accent-color: var(--verde);
+  flex-shrink: 0;
+}
+
+.check {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-weight: normal;
+}
+
+.resumo-item {
+  border-bottom: 1px solid var(--borda);
+  padding: 13px 0;
+}
+
+.resumo-item:last-child {
+  border-bottom: 0;
+}
+
+.sucesso {
+  text-align: center;
+  color: var(--verde);
+  font-size: 55px;
+  line-height: 1;
+  margin: 15px 0;
+}
+
+.centralizado {
+  text-align: center;
+}
+
+.comprovante {
+  border: 1px solid var(--borda);
+  padding: 22px;
+  border-radius: 8px;
+  margin: 20px 0;
+}
+
+.comprovante h2 {
+  font-size: 20px;
+}
+
+.comprovante table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.comprovante td {
+  border: 1px solid var(--borda);
+  padding: 12px;
+  vertical-align: top;
+}
+
+.protocolo {
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+
+.rodape {
+  text-align: center;
+  color: var(--cinza);
+  font-size: 12px;
+  padding: 20px;
+}
+
+.oculto {
+  display: none !important;
+}
+
+.carregamento {
+  position: fixed;
+  inset: 0;
+  background: #ffffffdd;
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  color: var(--verde);
+  font-weight: bold;
+  padding: 20px;
+  text-align: center;
+}
+
+.spinner {
+  width: 45px;
+  height: 45px;
+  border: 5px solid #dce9df;
+  border-top-color: var(--verde);
+  border-radius: 50%;
+  animation: girar .8s linear infinite;
+  margin-bottom: 15px;
+}
+
+@keyframes girar {
+  to { transform: rotate(360deg); }
+}
+
+@media(max-width: 600px) {
+
+  .container {
+    margin: 10px auto;
+    padding: 0 10px;
+  }
+
+  .conteudo {
+    padding: 20px 16px;
+  }
+
+  .cabecalho {
+    padding: 20px 12px;
+  }
+
+  .cabecalho h1 {
+    font-size: 23px;
+  }
+
+  .botoes {
+    flex-direction: column;
+  }
+
+  .comprovante {
+    padding: 14px;
+  }
+
+}
+
+@media print {
+
+  body {
+    background: white;
+    color: black;
+  }
+
+  .container {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .cabecalho,
+  .progresso,
+  .etapa-texto,
+  .rodape,
+  .botoes,
+  .erro,
+  .nao-imprimir,
+  .carregamento {
+    display: none !important;
+  }
+
+  .conteudo {
+    box-shadow: none;
+    padding: 0;
+  }
+
+  .tela {
+    display: none !important;
+  }
+
+  #telaComprovante.ativa {
+    display: block !important;
+  }
+
+  .comprovante {
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+
+  .comprovante table,
+  .comprovante tr {
+    break-inside: avoid;
+  }
+
+  @page {
+    size: A4;
+    margin: 15mm;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="carregamento" class="carregamento oculto">
+  <div class="spinner"></div>
+  <div id="textoCarregamento">Aguarde...</div>
+</div>
+
+<div class="container">
+
+<header class="cabecalho">
+
+  <div id="logos" class="logos oculto">
+
+    <img id="logoPrefeitura"
+         alt="Prefeitura de Contenda"
+         class="oculto">
+
+    <img id="logoSecretaria"
+         alt="Secretaria de Educação"
+         class="oculto">
+
+  </div>
+
+  <div class="institucional">
+    Prefeitura Municipal de Contenda
+  </div>
+
+  <div class="institucional">
+    Secretaria Municipal de Educação, Cultura,
+    Esporte e Turismo
+  </div>
+
+  <h1>Escolha de Vagas 2027</h1>
+
+  <p>Professor de Educação Física</p>
+
+</header>
+
+<main class="conteudo">
+
+<div id="erro" class="erro" role="alert"></div>
+
+<div id="progresso" class="progresso">
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+</div>
+
+<div id="etapaTexto" class="etapa-texto"></div>
+
+
+<!-- TELA 1: IDENTIFICAÇÃO -->
+
+<section id="telaCPF" class="tela ativa">
+
+  <h2>Identificação do professor</h2>
+
+  <p>Informe seu CPF para acessar o sistema.</p>
+
+  <div id="statusSistema" class="aviso">
+    Verificando disponibilidade do sistema...
+  </div>
+
+  <label for="cpf">CPF</label>
+
+  <input
+    type="tel"
+    id="cpf"
+    maxlength="14"
+    inputmode="numeric"
+    autocomplete="off"
+    placeholder="000.000.000-00">
+
+  <div class="aviso">
+    O código de acesso será encaminhado ao
+    e-mail cadastrado junto à Secretaria
+    Municipal de Educação.
+  </div>
+
+  <div class="botoes">
+
+    <button id="btnSolicitar"
+            class="primario"
+            onclick="solicitarCodigo()">
+      Solicitar código de acesso
+    </button>
+
+  </div>
+
+</section>
+
+
+<!-- TELA 2: AUTENTICAÇÃO -->
+
+<section id="telaCodigo" class="tela">
+
+  <h2>Validação do código de acesso</h2>
+
+  <p>
+    Informe o código de segurança recebido
+    em seu e-mail.
+  </p>
+
+  <label for="codigoAcesso">
+    Código de acesso
+  </label>
+
+  <input
+    type="text"
+    id="codigoAcesso"
+    maxlength="8"
+    autocomplete="one-time-code"
+    autocapitalize="characters"
+    placeholder="Digite o código">
+
+  <div class="aviso">
+    O código é válido por 10 minutos.
+    Não compartilhe seu código de acesso.
+  </div>
+
+  <div class="botoes">
+
+    <button class="secundario"
+            onclick="mostrarTela('telaCPF', 1)">
+      Voltar
+    </button>
+
+    <button class="primario"
+            onclick="validarCodigo()">
+      Validar código
+    </button>
+
+  </div>
+
+  <div class="botoes">
+
+    <button class="secundario"
+            onclick="solicitarCodigo()">
+      Solicitar novo código
+    </button>
+
+  </div>
+
+</section>
+
+
+<!-- TELA DE REGISTROS FUNCIONAIS -->
+
+<section id="telaRegistros" class="tela">
+
+  <h2>Meus registros funcionais</h2>
+
+  <div id="boasVindas"
+       class="dados-professor"></div>
+
+  <p>
+    Selecione o registro funcional que
+    deseja consultar.
+  </p>
+
+  <div id="listaRegistros"></div>
+
+  <div class="botoes">
+
+    <button class="secundario"
+            onclick="sair()">
+      Sair do sistema
+    </button>
+
+  </div>
+
+</section>
+
+
+<!-- TELA 3: ESCOLHA DE LOTAÇÃO -->
+
+<section id="telaLotacao" class="tela">
+
+  <h2>Escolha de lotação</h2>
+
+  <div id="dadosProfessor"
+       class="dados-professor"></div>
+
+  <p>
+    Selecione até três opções de lotação,
+    observando sua ordem de preferência.
+  </p>
+
+  <div class="aviso">
+
+    A primeira opção é obrigatória.
+    A segunda e a terceira opções são
+    facultativas.
+
+    A mesma vaga não poderá ser selecionada
+    mais de uma vez.
+
+  </div>
+
+  <label for="opcao1">
+    1ª opção — Obrigatória
+  </label>
+
+  <select id="opcao1"
+          onchange="atualizarOpcoes()">
+  </select>
+
+  <div id="detalhe1" class="aviso oculto"></div>
+
+  <label for="opcao2">
+    2ª opção — Facultativa
+  </label>
+
+  <select id="opcao2"
+          onchange="atualizarOpcoes()">
+  </select>
+
+  <div id="detalhe2" class="aviso oculto"></div>
+
+  <label for="opcao3">
+    3ª opção — Facultativa
+  </label>
+
+  <select id="opcao3"
+          onchange="atualizarOpcoes()">
+  </select>
+
+  <div id="detalhe3" class="aviso oculto"></div>
+
+  <div class="botoes">
+
+    <button class="secundario"
+            onclick="carregarRegistros()">
+      Voltar
+    </button>
+
+    <button class="primario"
+            onclick="avancarLotacao()">
+      Avançar
+    </button>
+
+  </div>
+
+</section>
+
+
+<!-- TELA 4: INTERESSE EM SUBSTITUIÇÃO -->
+
+<section id="telaSubstituicao" class="tela">
+
+  <h2>Manifestação de interesse em substituição</h2>
+
+  <p>
+    Você possui interesse em eventual vaga
+    de substituição durante o ano letivo
+    de 2027?
+  </p>
+
+  <label class="opcao-radio">
+
+    <input type="radio"
+           name="interesse"
+           value="SIM"
+           onchange="alterarInteresse()">
+
+    Sim, possuo interesse.
+
+  </label>
+
+  <label class="opcao-radio">
+
+    <input type="radio"
+           name="interesse"
+           value="NAO"
+           onchange="alterarInteresse()">
+
+    Não possuo interesse.
+
+  </label>
+
+  <div id="blocoTermo"
+       class="aviso oculto">
+
+    <strong>Termo de ciência</strong>
+
+    <p id="textoTermo"></p>
+
+    <label class="check">
+
+      <input type="checkbox" id="ciencia">
+
+      <span>
+        Declaro que li e estou ciente das
+        condições referentes à manifestação
+        de interesse em substituição.
+      </span>
+
+    </label>
+
+  </div>
+
+  <div class="botoes">
+
+    <button class="secundario"
+            onclick="mostrarTela('telaLotacao', 3)">
+      Voltar
+    </button>
+
+    <button class="primario"
+            onclick="avancarSubstituicao()">
+      Avançar
+    </button>
+
+  </div>
+
+</section>
+
+
+<!-- TELA 5: CONFERÊNCIA -->
+
+<section id="telaConferencia" class="tela">
+
+  <h2>Conferência das escolhas</h2>
+
+  <p>
+    Confira atentamente as informações
+    antes de confirmar.
+  </p>
+
+  <div id="resumoEscolhas"></div>
+
+  <div class="aviso-amarelo">
+
+    Após a confirmação, as escolhas ficarão
+    registradas no sistema.
+
+    A alteração somente será possível mediante
+    reabertura autorizada pela Secretaria
+    Municipal de Educação.
+
+  </div>
+
+  <label class="check">
+
+    <input type="checkbox" id="confirmacao">
+
+    <span>
+      Confirmo que conferi as informações
+      apresentadas e desejo registrar
+      definitivamente minhas escolhas.
+    </span>
+
+  </label>
+
+  <div class="botoes">
+
+    <button class="secundario"
+            onclick="voltarConferencia()">
+      Voltar
+    </button>
+
+    <button id="btnConfirmar"
+            class="primario"
+            onclick="confirmarEscolhas()">
+      Confirmar e registrar escolhas
+    </button>
+
+  </div>
+
+</section>
+
+
+<!-- TELA 6: COMPROVANTE -->
+
+<section id="telaComprovante" class="tela">
+
+  <div class="nao-imprimir centralizado">
+
+    <div class="sucesso">&#10003;</div>
+
+    <h2 id="tituloComprovante">
+      Comprovante de escolha
+    </h2>
+
+    <div id="mensagemEmail"></div>
+
+  </div>
+
+  <div id="documentoComprovante"
+       class="comprovante">
+  </div>
+
+  <div class="botoes">
+
+    <button class="primario"
+            onclick="window.print()">
+      Imprimir / Salvar em PDF
+    </button>
+
+    <button class="secundario"
+            onclick="carregarRegistros()">
+      Meus registros
+    </button>
+
+    <button class="secundario"
+            onclick="sair()">
+      Sair
+    </button>
+
+  </div>
+
+</section>
+
+
+<!-- TELA DE ACOMPANHAMENTO E RESULTADO -->
+
+<section id="telaSituacao" class="tela">
+
+  <h2>Situação da escolha de vagas</h2>
+
+  <div id="situacaoProfessor"
+       class="dados-professor"></div>
+
+  <div id="situacaoConteudo"></div>
+
+  <div id="comprovantesAnteriores"></div>
+
+  <div class="botoes">
+
+    <button class="secundario"
+            onclick="carregarRegistros()">
+      Voltar aos meus registros
+    </button>
+
+    <button class="secundario"
+            onclick="sair()">
+      Sair
+    </button>
+
+  </div>
+
+</section>
+
+</main>
+
+<footer class="rodape">
+
+  Secretaria Municipal de Educação, Cultura,
+  Esporte e Turismo de Contenda — Paraná
+
+  <br>
+
+  Sistema de Escolha de Vagas 2027
+
+  <br>
+
+  Educação Física
+
+</footer>
+
+</div>
+
+<script>
+
+/****************************************************
+ * 01. CONFIGURAÇÕES
+ ****************************************************/
+
+const API =
+  'https://script.google.com/macros/s/AKfycbxZpK_2stqYBooJ4eOIafN4_NPnMohyj334T7LmVyawRio-LT04rHMQaLWRcWTDby3N/exec';
+
+const LOGO_PREFEITURA = '';
+
+const LOGO_SECRETARIA = '';
+
+const app = {
+
+  cpf: '',
+  token: '',
+  estado: null,
+  codigo: '',
+  registro: null,
+  consulta: null,
+  vagas: [],
+  opcoes: [],
+  interesse: 'NAO_SE_APLICA',
+  ciencia: false,
+  comprovante: null,
+  ocupado: false
+
+};
+
+const $ = id => document.getElementById(id);
+
+
+/****************************************************
+ * 02. FUNÇÕES VISUAIS
+ ****************************************************/
+
+function escapar(valor) {
+
+  return String(valor ?? '')
+
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+
+}
+
+function mostrarErro(mensagem) {
+
+  $('erro').textContent = mensagem;
+
+  $('erro').classList.add('visivel');
+
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+
+}
+
+function limparErro() {
+
+  $('erro').textContent = '';
+
+  $('erro').classList.remove('visivel');
+
+}
+
+function carregando(ativo, mensagem) {
+
+  app.ocupado = ativo;
+
+  $('textoCarregamento').textContent =
+    mensagem || 'Aguarde...';
+
+  $('carregamento').classList.toggle(
+    'oculto',
+    !ativo
+  );
+
+}
+
+function mostrarTela(id, etapa) {
+
+  limparErro();
+
+  document.querySelectorAll('.tela')
+    .forEach(t => t.classList.remove('ativa'));
+
+  $(id).classList.add('ativa');
+
+  const barras =
+    document.querySelectorAll('#progresso span');
+
+  barras.forEach((b, i) => {
+
+    b.classList.toggle(
+      'preenchido',
+      i < etapa
+    );
+
+  });
+
+  const nomes = [
+
+    'Identificação',
+    'Autenticação',
+    'Escolha de lotação',
+    'Interesse em substituição',
+    'Conferência',
+    'Comprovante'
+
+  ];
+
+  $('progresso').classList.toggle(
+    'oculto',
+    !etapa
+  );
+
+  $('etapaTexto').textContent = etapa
+
+    ? 'Etapa ' + etapa +
+      ' de 6 — ' + nomes[etapa - 1]
+
+    : 'Área do professor';
+
+  window.scrollTo(0, 0);
+
+}
+
+function configurarLogos() {
+
+  const itens = [
+
+    ['logoPrefeitura', LOGO_PREFEITURA],
+    ['logoSecretaria', LOGO_SECRETARIA]
+
+  ];
+
+  itens.forEach(([id, url]) => {
+
+    if (!url) return;
+
+    const img = $(id);
+
+    img.onload = () => {
+
+      img.classList.remove('oculto');
+
+      $('logos').classList.remove('oculto');
+
+    };
+
+    img.onerror = () => {
+
+      img.classList.add('oculto');
+
+    };
+
+    img.src = url;
+
+  });
+
+}
+
+
+/****************************************************
+ * 03. COMUNICAÇÃO COM O APPS SCRIPT
+ ****************************************************/
+
+async function api(action, dados = {}) {
+
+  const resposta = await fetch(API, {
+
+    method: 'POST',
+
+    headers: {
+
+      'Content-Type': 'text/plain;charset=utf-8'
+
+    },
+
+    body: JSON.stringify({
+
+      action: action,
+
+      ...dados
+
+    }),
+
+    redirect: 'follow'
+
+  });
+
+  if (!resposta.ok) {
+
+    throw new Error(
+      'Não foi possível comunicar com o sistema.'
+    );
+
+  }
+
+  let json;
+
+  try {
+
+    json = await resposta.json();
+
+  } catch {
+
+    throw new Error(
+      'Resposta inválida do servidor.'
+    );
+
+  }
+
+  if (!json.ok) {
+
+    throw new Error(
+
+      json.mensagem ||
+      'Não foi possível concluir a operação.'
+
+    );
+
+  }
+
+  const resultado = json.dados ?? json;
+
+  if (resultado.ok === false) {
+
+    throw new Error(
+
+      resultado.mensagem ||
+      'Não foi possível concluir a operação.'
+
+    );
+
+  }
+
+  return resultado;
+
+}
+
+async function executar(funcao, mensagem) {
+
+  if (app.ocupado) return;
+
+  limparErro();
+
+  carregando(true, mensagem);
+
+  try {
+
+    await funcao();
+
+  } catch (erro) {
+
+    mostrarErro(
+
+      erro.message ||
+      'Ocorreu um erro inesperado.'
+
+    );
+
+  } finally {
+
+    carregando(false);
+
+  }
+
+}
+
+
+/****************************************************
+ * 04. STATUS DO SISTEMA
+ ****************************************************/
+
+async function verificarStatus() {
+
+  try {
+
+    const dados = await api('ping');
+
+    const mensagens = {
+
+      FECHADO:
+        'O período de escolhas ainda não está aberto.',
+
+      LOTACAO:
+        'Sistema disponível para escolhas de lotação.',
+
+      AGUARDANDO_PROCESSAMENTO:
+        'Escolhas encerradas. Aguardando processamento.',
+
+      PROCESSANDO:
+        'Processamento das escolhas em andamento.',
+
+      ENCERRADO:
+        'Processo encerrado. Consulte seu resultado.'
+
+    };
+
+    $('statusSistema').textContent =
+
+      mensagens[dados.etapa] ||
+
+      'Sistema disponível para consulta.';
+
+    $('btnSolicitar').disabled =
+
+      dados.emailsHabilitados === false;
+
+    if (dados.emailsHabilitados === false) {
+
+      $('statusSistema').textContent +=
+
+        ' O envio de códigos está temporariamente desabilitado.';
+
+    }
+
+  } catch (erro) {
+
+    $('statusSistema').textContent =
+
+      'Não foi possível verificar o sistema. ' +
+
+      'Atualize a página e tente novamente.';
+
+  }
+
+}
+
+
+/****************************************************
+ * 05. IDENTIFICAÇÃO E AUTENTICAÇÃO
+ ****************************************************/
+
+$('cpf').addEventListener('input', e => {
+
+  let v = e.target.value
+
+    .replace(/\D/g, '')
+
+    .slice(0, 11);
+
+  v = v.replace(/^(\d{3})(\d)/, '$1.$2');
+
+  v = v.replace(/^(\d{3})\.(\d{3})(\d)/,
+                '$1.$2.$3');
+
+  v = v.replace(/\.(\d{3})(\d)/, '.$1-$2');
+
+  e.target.value = v;
+
+});
+
+$('codigoAcesso').addEventListener('input', e => {
+
+  e.target.value = e.target.value
+
+    .toUpperCase()
+
+    .replace(/[^A-Z0-9]/g, '');
+
+});
+
+async function solicitarCodigo() {
+
+  await executar(async () => {
+
+    const cpf = $('cpf').value.replace(/\D/g, '');
+
+    if (cpf.length !== 11) {
+
+      throw new Error(
+        'Informe um CPF com 11 dígitos.'
+      );
+
+    }
+
+    app.cpf = cpf;
+
+    await api('solicitarCodigo', {
+
+      cpf: cpf
+
+    });
+
+    $('codigoAcesso').value = '';
+
+    mostrarTela('telaCodigo', 2);
+
+    $('codigoAcesso').focus();
+
+  }, 'Solicitando código de acesso...');
+
+}
+
+async function validarCodigo() {
+
+  await executar(async () => {
+
+    const codigo = $('codigoAcesso')
+
+      .value.trim().toUpperCase();
+
+    if (codigo.length !== 8) {
+
+      throw new Error(
+        'Informe o código de 8 caracteres.'
+      );
+
+    }
+
+    const dados = await api('validarCodigo', {
+
+      cpf: app.cpf,
+
+      codigo: codigo
+
+    });
+
+    app.token = dados.token;
+
+    app.estado = dados.estado;
+
+    await renderizarRegistros();
+
+  }, 'Validando código de acesso...');
+
+}
+
+
+/****************************************************
+ * 06. REGISTROS FUNCIONAIS
+ ****************************************************/
+
+async function carregarRegistros() {
+
+  await executar(async () => {
+
+    app.estado = await api('estado', {
+
+      token: app.token
+
+    });
+
+    await renderizarRegistros();
+
+  }, 'Consultando registros funcionais...');
+
+}
+
+async function renderizarRegistros() {
+
+  const registros = app.estado.registros || [];
+
+  if (!registros.length) {
+
+    throw new Error(
+      'Nenhum registro funcional ativo localizado.'
+    );
+
+  }
+
+  if (registros.length === 1) {
+
+    await consultarRegistro(registros[0].codigo);
+
+    return;
+
+  }
+
+  $('boasVindas').textContent =
+
+    'Olá, ' + app.estado.nome + '!';
+
+  const lista = $('listaRegistros');
+
+  lista.innerHTML = '';
+
+  for (const r of registros) {
+
+    const consulta = await api('consultarVagas', {
+
+      token: app.token,
+
+      codigo: r.codigo
+
+    });
+
+    const card = document.createElement('div');
+
+    card.className = 'registro';
+
+    let situacao = 'Aguardando escolha';
+
+    if (consulta.resultado) {
+
+      situacao = 'Lotação confirmada';
+
+    } else if (consulta.ultimaEscolha) {
+
+      situacao =
+
+        consulta.ultimaEscolha.situacao === 'REABERTO'
+
+          ? 'Nova escolha necessária'
+
+          : 'Escolhas registradas';
+
+    }
+
+    card.innerHTML = `
+
+      <strong>${escapar(r.codigo)}</strong>
+
+      <div>${escapar(r.nome)}</div>
+
+      <div>
+        Admissão: ${escapar(r.dataAdmissao)}
+      </div>
+
+      <div>
+        Situação: ${escapar(situacao)}
+      </div>
+
+    `;
+
+    const botao = document.createElement('button');
+
+    botao.className = 'primario';
+
+    botao.textContent = 'Acessar este registro';
+
+    botao.onclick = () => selecionarRegistro(r.codigo);
+
+    card.appendChild(botao);
+
+    lista.appendChild(card);
+
+  }
+
+  mostrarTela('telaRegistros', 0);
+
+}
+
+async function selecionarRegistro(codigo) {
+
+  await executar(async () => {
+
+    await consultarRegistro(codigo);
+
+  }, 'Consultando registro funcional...');
+
+}
+
+async function consultarRegistro(codigo) {
+
+  const registro = app.estado.registros.find(
+
+    r => r.codigo === codigo
+
+  );
+
+  if (!registro) {
+
+    throw new Error('Registro não localizado.');
+
+  }
+
+  app.codigo = codigo;
+
+  app.registro = registro;
+
+  app.consulta = await api('consultarVagas', {
+
+    token: app.token,
+
+    codigo: codigo
+
+  });
+
+  app.vagas = app.consulta.vagas || [];
+
+  app.opcoes = [];
+
+  app.interesse = 'NAO_SE_APLICA';
+
+  app.ciencia = false;
+
+  $('confirmacao').checked = false;
+
+  $('ciencia').checked = false;
+
+  document.querySelectorAll(
+
+    'input[name="interesse"]'
+
+  ).forEach(r => r.checked = false);
+
+  $('blocoTermo').classList.add('oculto');
+
+  if (app.consulta.podeEscolher) {
+
+    prepararLotacao();
+
+  } else {
+
+    mostrarSituacao();
+
+  }
+
+}
+
+
+/****************************************************
+ * 07. ESCOLHA DAS VAGAS
+ ****************************************************/
+
+function prepararLotacao() {
+
+  $('dadosProfessor').innerHTML = `
+
+    <strong>${escapar(app.registro.nome)}</strong>
+
+    <br>
+
+    Código funcional: ${escapar(app.codigo)}
+
+    <br>
+
+    Admissão: ${escapar(app.registro.dataAdmissao)}
+
+  `;
+
+  atualizarOpcoes(true);
+
+  mostrarTela('telaLotacao', 3);
+
+}
+
+function atualizarOpcoes(limpar = false) {
+
+  const ids = ['opcao1', 'opcao2', 'opcao3'];
+
+  const atuais = ids.map(id =>
+
+    limpar ? '' : $(id).value
+
+  );
+
+  if (!atuais[0]) {
+
+    atuais[1] = '';
+    atuais[2] = '';
+
+  }
+
+  if (!atuais[1]) {
+
+    atuais[2] = '';
+
+  }
+
+  ids.forEach((id, i) => {
+
+    const select = $(id);
+
+    select.innerHTML = '';
+
+    const vazio = document.createElement('option');
+
+    vazio.value = '';
+
+    vazio.textContent = i === 0
+
+      ? 'Selecione uma vaga'
+
+      : 'Não selecionar';
+
+    select.appendChild(vazio);
+
+    app.vagas.forEach(v => {
+
+      const usada = atuais.some(
+
+        (valor, j) =>
+
+          j !== i && valor === v.vagaId
+
+      );
+
+      if (usada) return;
+
+      const opcao = document.createElement('option');
+
+      opcao.value = v.vagaId;
+
+      opcao.textContent =
+
+        v.vagaId + ' — ' + v.nomeCompleto;
+
+      select.appendChild(opcao);
+
+    });
+
+    select.value = atuais[i];
+
+    select.disabled =
+
+      (i === 1 && !atuais[0]) ||
+
+      (i === 2 && !atuais[1]);
+
+    const vaga = app.vagas.find(
+
+      v => v.vagaId === select.value
+
+    );
+
+    const detalhe = $('detalhe' + (i + 1));
+
+    detalhe.textContent =
+
+      vaga ? vaga.observacoes || '' : '';
+
+    detalhe.classList.toggle(
+
+      'oculto',
+
+      !vaga || !vaga.observacoes
+
+    );
+
+  });
+
+}
+
+function avancarLotacao() {
+
+  limparErro();
+
+  const opcoes = [
+
+    $('opcao1').value,
+    $('opcao2').value,
+    $('opcao3').value
+
+  ].filter(Boolean);
+
+  if (!$('opcao1').value) {
+
+    mostrarErro('Selecione a primeira opção.');
+
+    return;
+
+  }
+
+  if (new Set(opcoes).size !== opcoes.length) {
+
+    mostrarErro('Não repita a mesma vaga.');
+
+    return;
+
+  }
+
+  app.opcoes = opcoes;
+
+  if (app.consulta.podeManifestarInteresse) {
+
+    $('textoTermo').textContent =
+
+      app.consulta.termoSubstituicao || '';
+
+    mostrarTela('telaSubstituicao', 4);
+
+  } else {
+
+    app.interesse = 'NAO_SE_APLICA';
+
+    app.ciencia = false;
+
+    prepararConferencia();
+
+  }
+
+}
+
+
+/****************************************************
+ * 08. INTERESSE EM SUBSTITUIÇÃO
+ ****************************************************/
+
+function alterarInteresse() {
+
+  const selecionado = document.querySelector(
+
+    'input[name="interesse"]:checked'
+
+  );
+
+  const sim =
+
+    selecionado && selecionado.value === 'SIM';
+
+  $('blocoTermo').classList.toggle(
+
+    'oculto',
+
+    !sim
+
+  );
+
+  if (!sim) {
+
+    $('ciencia').checked = false;
+
+  }
+
+}
+
+function avancarSubstituicao() {
+
+  limparErro();
+
+  const selecionado = document.querySelector(
+
+    'input[name="interesse"]:checked'
+
+  );
+
+  if (!selecionado) {
+
+    mostrarErro(
+
+      'Informe se possui interesse em substituição.'
+
+    );
+
+    return;
+
+  }
+
+  if (
+
+    selecionado.value === 'SIM' &&
+
+    !$('ciencia').checked
+
+  ) {
+
+    mostrarErro(
+
+      'É necessário declarar ciência do termo.'
+
+    );
+
+    return;
+
+  }
+
+  app.interesse = selecionado.value;
+
+  app.ciencia = $('ciencia').checked;
+
+  prepararConferencia();
+
+}
+
+
+/****************************************************
+ * 09. CONFERÊNCIA DAS ESCOLHAS
+ ****************************************************/
+
+function prepararConferencia() {
+
+  let html = `
+
+    <div class="dados-professor">
+
+      <strong>${escapar(app.registro.nome)}</strong>
+
+      <br>
+
+      Código funcional: ${escapar(app.codigo)}
+
+    </div>
+
+  `;
+
+  app.opcoes.forEach((id, i) => {
+
+    const vaga = app.vagas.find(
+
+      v => v.vagaId === id
+
+    );
+
+    html += `
+
+      <div class="resumo-item">
+
+        <strong>${i + 1}ª opção</strong>
+
+        <br>
+
+        ${escapar(vaga.nomeCompleto)}
+
+        ${vaga.observacoes
+
+          ? '<br><small>' +
+
+            escapar(vaga.observacoes) +
+
+            '</small>'
+
+          : ''}
+
+      </div>
+
+    `;
+
+  });
+
+  if (app.interesse !== 'NAO_SE_APLICA') {
+
+    html += `
+
+      <div class="resumo-item">
+
+        <strong>
+          Interesse em substituição:
+        </strong>
+
+        ${app.interesse === 'SIM' ? 'SIM' : 'NÃO'}
+
+      </div>
+
+    `;
+
+    if (app.interesse === 'SIM') {
+
+      html += `
+
+        <div class="aviso">
+
+          ${escapar(app.consulta.termoSubstituicao)}
+
+          <p>
+
+            <strong>
+              Ciência do termo: confirmada.
+            </strong>
+
+          </p>
+
+        </div>
+
+      `;
+
+    }
+
+  }
+
+  $('resumoEscolhas').innerHTML = html;
+
+  $('confirmacao').checked = false;
+
+  mostrarTela('telaConferencia', 5);
+
+}
+
+function voltarConferencia() {
+
+  if (app.consulta.podeManifestarInteresse) {
+
+    mostrarTela('telaSubstituicao', 4);
+
+  } else {
+
+    mostrarTela('telaLotacao', 3);
+
+  }
+
+}
+
+
+/****************************************************
+ * 10. REGISTRO DEFINITIVO
+ ****************************************************/
+
+async function confirmarEscolhas() {
+
+  if (!$('confirmacao').checked) {
+
+    mostrarErro(
+
+      'Confirme que conferiu todas as informações.'
+
+    );
+
+    return;
+
+  }
+
+  await executar(async () => {
+
+    let dados;
+
+    try {
+
+      dados = await api('registrarEscolha', {
+
+        token: app.token,
+
+        codigo: app.codigo,
+
+        opcoes: app.opcoes,
+
+        interesse: app.interesse,
+
+        ciencia: app.ciencia
+
+      });
+
+    } catch (erro) {
+
+      // Verifica se a escolha foi gravada
+      // antes de permitir uma nova tentativa.
+
+      let consulta;
+
+      try {
+
+        consulta = await api('consultarVagas', {
+
+          token: app.token,
+
+          codigo: app.codigo
+
+        });
+
+      } catch {
+
+        throw new Error(
+
+          'Não foi possível confirmar o registro. ' +
+
+          'Acesse novamente o sistema para verificar ' +
+
+          'se suas escolhas foram gravadas antes ' +
+
+          'de realizar outra tentativa.'
+
+        );
+
+      }
+
+      if (
+
+        !consulta.podeEscolher &&
+
+        consulta.ultimaEscolha &&
+
+        consulta.ultimaEscolha.situacao === 'REGISTRADO'
+
+      ) {
+
+        app.consulta = consulta;
+
+        mostrarSituacao();
+
+        return;
+
+      }
+
+      throw erro;
+
+    }
+
+    app.comprovante = dados.comprovante;
+
+    renderizarComprovante(
+
+      dados.comprovante,
+
+      dados.mensagemEmail ||
+
+      'Comprovante disponível para impressão.',
+
+      true
+
+    );
+
+  }, 'Registrando suas escolhas. Não feche a página...');
+
+}
+
+
+/****************************************************
+ * 11. COMPROVANTE E IMPRESSÃO
+ ****************************************************/
+
+function renderizarComprovante(
+
+  c,
+
+  mensagem = '',
+
+  novo = false
+
+) {
+
+  app.comprovante = c;
+
+  $('tituloComprovante').textContent = novo
+
+    ? 'Escolhas registradas com sucesso!'
+
+    : 'Comprovante de escolha de vagas';
+
+  $('mensagemEmail').textContent = mensagem;
+
+  const opcoes = [
+
+    c.opcao1,
+    c.opcao2,
+    c.opcao3
+
+  ].filter(Boolean);
+
+  const linhas = opcoes.map((v, i) => `
+
+    <tr>
+
+      <td>
+        <strong>${i + 1}ª opção</strong>
+      </td>
+
+      <td>${escapar(v)}</td>
+
+    </tr>
+
+  `).join('');
+
+  let interesse = '';
+
+  if (c.interesseSubstituicao === 'SIM') {
+
+    interesse = `
+
+      <div class="aviso">
+
+        <strong>
+          Interesse em substituição: SIM
+        </strong>
+
+        <p>
+          ${escapar(c.termoSubstituicao)}
+        </p>
+
+        <strong>
+          Ciência do termo:
+        </strong>
+
+        ${c.cienciaSubstituicao === 'SIM'
+
+          ? 'Registrada eletronicamente'
+
+          : 'Não registrada'}
+
+      </div>
+
+    `;
+
+  } else if (c.interesseSubstituicao === 'NAO') {
+
+    interesse = `
+
+      <p>
+
+        <strong>
+          Interesse em substituição:
+        </strong>
+
+        NÃO
+
+      </p>
+
+    `;
+
+  }
+
+  $('documentoComprovante').innerHTML = `
+
+    <div class="centralizado">
+
+      <small>
+        PREFEITURA MUNICIPAL DE CONTENDA
+      </small>
+
+      <br>
+
+      <small>
+        SECRETARIA MUNICIPAL DE EDUCAÇÃO,
+        CULTURA, ESPORTE E TURISMO
+      </small>
+
+      <hr>
+
+      <h2>
+        COMPROVANTE DE ESCOLHA DE VAGAS
+      </h2>
+
+      <strong>
+        EDUCAÇÃO FÍSICA — 2027
+      </strong>
+
+    </div>
+
+    <p>
+
+      <strong>Professor(a):</strong>
+
+      ${escapar(c.nome)}
+
+    </p>
+
+    <p>
+
+      <strong>Código funcional:</strong>
+
+      ${escapar(c.codigo)}
+
+    </p>
+
+    <p>
+
+      <strong>Data de admissão:</strong>
+
+      ${escapar(c.dataAdmissao)}
+
+    </p>
+
+    <p class="protocolo">
+
+      <strong>Protocolo:</strong>
+
+      ${escapar(c.protocolo)}
+
+    </p>
+
+    <p>
+
+      <strong>Data e horário:</strong>
+
+      ${escapar(c.dataEmissao)}
+
+    </p>
+
+    <p>
+
+      <strong>Rodada:</strong>
+
+      ${escapar(c.rodada)}
+
+    </p>
+
+    <h3>Opções de lotação registradas</h3>
+
+    <table>${linhas}</table>
+
+    ${interesse}
+
+    <p>
+
+      <strong>Situação no comprovante:</strong>
+
+      ${escapar(c.situacao)}
+
+    </p>
+
+    <p>
+
+      <small>
+
+        Este documento comprova o registro das
+        opções de lotação e não representa
+        garantia de atribuição de vaga.
+
+        A definição da lotação ocorrerá após
+        o processamento das escolhas,
+        observada a ordem de prioridade.
+
+      </small>
+
+    </p>
+
+    <hr>
+
+    <p class="centralizado">
+
+      <small>
+
+        Documento emitido eletronicamente pelo
+        Sistema de Escolha de Vagas 2027.
+
+        <br>
+
+        SMECET — Contenda/PR
+
+      </small>
+
+    </p>
+
+  `;
+
+  mostrarTela('telaComprovante', 6);
+
+}
+
+
+/****************************************************
+ * 12. CONSULTA DE COMPROVANTES ANTERIORES
+ ****************************************************/
+
+async function consultarComprovante(protocolo) {
+
+  await executar(async () => {
+
+    const dados = await api('consultarComprovante', {
+
+      token: app.token,
+
+      protocolo: protocolo
+
+    });
+
+    renderizarComprovante(dados.comprovante);
+
+  }, 'Localizando comprovante...');
+
+}
+
+
+/****************************************************
+ * 13. SITUAÇÃO E RESULTADO DA LOTAÇÃO
+ ****************************************************/
+
+function mostrarSituacao() {
+
+  const c = app.consulta;
+
+  $('situacaoProfessor').innerHTML = `
+
+    <strong>${escapar(app.registro.nome)}</strong>
+
+    <br>
+
+    Código funcional: ${escapar(app.codigo)}
+
+  `;
+
+  let html = '';
+
+  if (c.resultado) {
+
+    const r = c.resultado;
+
+    html = `
+
+      <div class="aviso">
+
+        <div class="sucesso">&#10003;</div>
+
+        <h2 class="centralizado">
+          Lotação confirmada
+        </h2>
+
+        <p>
+
+          <strong>Vaga contemplada:</strong>
+
+          ${escapar(r.descricaoVaga || r.escola)}
+
+        </p>
+
+        <p>
+
+          <strong>Opção contemplada:</strong>
+
+          ${escapar(r.opcaoContemplada)}ª opção
+
+        </p>
+
+        <p>
+
+          <strong>Rodada:</strong>
+
+          ${escapar(r.rodada)}
+
+        </p>
+
+        <p>
+
+          <strong>Data do processamento:</strong>
+
+          ${escapar(r.dataProcessamento)}
+
+        </p>
+
+      </div>
+
+    `;
+
+  } else if (c.etapa === 'PROCESSANDO') {
+
+    html = `
+
+      <div class="aviso">
+
+        <h3>Processamento em andamento</h3>
+
+        Aguarde a conclusão do processamento
+        pela Secretaria Municipal de Educação.
+
+      </div>
+
+    `;
+
+  } else if (
+
+    c.ultimaEscolha &&
+
+    c.ultimaEscolha.situacao === 'REABERTO'
+
+  ) {
+
+    html = `
+
+      <div class="aviso-amarelo">
+
+        <h3>Nova escolha necessária</h3>
+
+        Nenhuma das opções registradas
+        permaneceu disponível.
+
+        Aguarde a liberação da nova escolha.
+
+      </div>
+
+    `;
+
+  } else if (c.ultimaEscolha) {
+
+    html = `
+
+      <div class="aviso">
+
+        <h3>Escolhas registradas</h3>
+
+        Suas escolhas foram registradas.
+
+        Aguarde o processamento e a divulgação
+        do resultado pela Secretaria Municipal
+        de Educação.
+
+      </div>
+
+    `;
+
+  } else {
+
+    html = `
+
+      <div class="aviso-amarelo">
+
+        <h3>Escolhas indisponíveis</h3>
+
+        O período de escolhas não está aberto
+        para este registro funcional.
+
+      </div>
+
+    `;
+
+  }
+
+  $('situacaoConteudo').innerHTML = html;
+
+  const lista = $('comprovantesAnteriores');
+
+  lista.innerHTML = '';
+
+  const comprovantes = [
+
+    ...(c.comprovantes || [])
+
+  ].reverse();
+
+  if (comprovantes.length) {
+
+    const titulo = document.createElement('h3');
+
+    titulo.textContent = 'Meus comprovantes';
+
+    lista.appendChild(titulo);
+
+  }
+
+  comprovantes.forEach(b => {
+
+    const div = document.createElement('div');
+
+    div.className = 'registro';
+
+    div.innerHTML = `
+
+      <strong>
+        Rodada ${escapar(b.rodada)}
+      </strong>
+
+      <div>
+        Data: ${escapar(b.dataEmissao)}
+      </div>
+
+      <div class="protocolo">
+        Protocolo: ${escapar(b.protocolo)}
+      </div>
+
+    `;
+
+    const botao = document.createElement('button');
+
+    botao.className = 'secundario';
+
+    botao.textContent =
+
+      'Visualizar / Imprimir comprovante';
+
+    botao.onclick = () =>
+
+      consultarComprovante(b.protocolo);
+
+    div.appendChild(botao);
+
+    lista.appendChild(div);
+
+  });
+
+  mostrarTela('telaSituacao', 0);
+
+}
+
+
+/****************************************************
+ * 14. ENCERRAMENTO DA SESSÃO LOCAL
+ ****************************************************/
+
+function sair() {
+
+  app.cpf = '';
+  app.token = '';
+  app.estado = null;
+  app.codigo = '';
+  app.registro = null;
+  app.consulta = null;
+  app.vagas = [];
+  app.opcoes = [];
+  app.interesse = 'NAO_SE_APLICA';
+  app.ciencia = false;
+  app.comprovante = null;
+
+  $('cpf').value = '';
+
+  $('codigoAcesso').value = '';
+
+  $('documentoComprovante').innerHTML = '';
+
+  $('resumoEscolhas').innerHTML = '';
+
+  $('listaRegistros').innerHTML = '';
+
+  $('situacaoConteudo').innerHTML = '';
+
+  $('situacaoProfessor').innerHTML = '';
+
+  $('comprovantesAnteriores').innerHTML = '';
+
+  $('dadosProfessor').innerHTML = '';
+
+  $('boasVindas').innerHTML = '';
+
+  $('mensagemEmail').textContent = '';
+
+  ['opcao1', 'opcao2', 'opcao3'].forEach(id => {
+
+    $(id).innerHTML = '';
+
+  });
+
+  $('confirmacao').checked = false;
+
+  $('ciencia').checked = false;
+
+  document.querySelectorAll(
+
+    'input[name="interesse"]'
+
+  ).forEach(r => r.checked = false);
+
+  mostrarTela('telaCPF', 1);
+
+  verificarStatus();
+
+}
+
+
+/****************************************************
+ * 15. INICIALIZAÇÃO
+ ****************************************************/
+
+document.addEventListener('DOMContentLoaded', () => {
+
+  configurarLogos();
+
+  mostrarTela('telaCPF', 1);
+
+  verificarStatus();
+
+});
+
+</script>
+
+</body>
+</html>
