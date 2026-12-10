@@ -1498,9 +1498,9 @@ async function solicitarCodigo() {
 
     );
 
-    iniciarContagemCodigo();
+   iniciarContagemCodigo();
 
-    $('codigo').focus();
+mostrarTelaCodigoAT();
 
   } catch (erro) {
 
@@ -2556,6 +2556,7 @@ function limparSessaoLocal() {
   mostrar('btnCodigo');
 
   mostrar('telaLogin');
+      mostrarTelaCpfAT();
 
   limparMensagem('mensagemLogin');
 
@@ -2650,6 +2651,7 @@ $('btnTrocarCpf').addEventListener('click', () => {
   mostrar('btnCodigo');
 
   limparMensagem('mensagemLogin');
+      mostrarTelaCpfAT();
 
   $('cpf').focus();
 
@@ -2775,19 +2777,6 @@ const observadorCodigoAT = new MutationObserver(() => {
   }
 
 });
-
-
-observadorCodigoAT.observe(
-
-  $('areaCodigo'),
-
-  {
-
-    attributes: true,
-
-    attributeFilter: ['class']
-
-  }
 
 );
 
