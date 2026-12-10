@@ -658,7 +658,7 @@ td {
 
 <p id="etapaLogin" class="pequeno">
   Etapa 1 de 2
-</p>>
+</p>
 
   <p id="orientacaoCpf">
 
@@ -2750,37 +2750,6 @@ function mostrarTelaCodigoAT() {
  * CONTROLE DA TRANSIÇÃO ENTRE AS TELAS
  ****************************************************/
 
-const observadorCodigoAT = new MutationObserver(() => {
-
-  const codigoVisivel =
-
-    !$('areaCodigo').classList.contains('oculto');
-
-  const loginVisivel =
-
-    !$('telaLogin').classList.contains('oculto');
-
-  if (!loginVisivel) {
-
-    return;
-
-  }
-
-  if (codigoVisivel) {
-
-    mostrarTelaCodigoAT();
-
-  } else {
-
-    mostrarTelaCpfAT();
-
-  }
-
-});
-
-);
-
-
 $('btnTrocarCpf').textContent =
   'Voltar / Alterar CPF';
 
@@ -2792,8 +2761,6 @@ $('btnSairFinal').addEventListener(
   async () => {
 
     await sair();
-
-    mostrarTelaCpfAT();
 
     window.scrollTo({
 
@@ -2807,18 +2774,6 @@ $('btnSairFinal').addEventListener(
 
 );
 
-
-$('btnSair').addEventListener(
-
-  'click',
-
-  () => {
-
-    mostrarTelaCpfAT();
-
-  }
-
-);
 
 </script>
 
