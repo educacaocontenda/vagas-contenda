@@ -564,7 +564,37 @@ td {
   }
 
 }
+#btnSairFinal {
 
+  background: #16485a;
+
+  color: white;
+
+  border: 1px solid #16485a;
+
+  padding: 15px;
+
+  font-size: 16px;
+
+}
+
+#btnSairFinal:hover:not(:disabled) {
+
+  background: #23677b;
+
+}
+
+#etapaLogin {
+
+  margin-top: -10px;
+
+  margin-bottom: 20px;
+
+  font-weight: bold;
+
+  color: #607d8b;
+
+}
 </style>
 
 </head>
@@ -624,15 +654,18 @@ td {
 
   <section id="telaLogin" class="card login">
 
-    <h2>Identificação da atendente</h2>
+    <h2 id="tituloLogin">Identificação da atendente</h2>
 
-    <p>
+<p id="etapaLogin" class="pequeno">
+  Etapa 1 de 2
+</p>>
 
-      Informe seu CPF para acessar o Sistema de
-      Escolha de Vagas.
+  <p id="orientacaoCpf">
 
-    </p>
+  Informe seu CPF para acessar o Sistema de
+  Escolha de Vagas.
 
+</p>
     <div id="mensagemLogin"
          role="status"
          aria-live="polite"></div>
@@ -960,6 +993,31 @@ td {
       </p>
 
       <div id="listaComprovantes"></div>
+
+<div style="
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid var(--borda);
+">
+
+  <button
+    type="button"
+    id="btnSairFinal"
+    class="secundario largura-total">
+
+    Sair do sistema
+
+  </button>
+
+  <p class="pequeno" style="text-align:center;">
+
+    Você poderá acessar novamente o sistema
+    para consultar seus comprovantes e o
+    resultado da sua lotação.
+
+  </p>
+
+</div>
 
     </section>
 
@@ -2635,6 +2693,143 @@ $('btnSair').addEventListener(
  ****************************************************/
 
 verificarSistema();
+
+      /****************************************************
+ * NAVEGAÇÃO EM DUAS ETAPAS E SAÍDA FINAL
+ ****************************************************/
+
+function mostrarTelaCpfAT() {
+
+  $('tituloLogin').textContent =
+    'Identificação da atendente';
+
+  $('etapaLogin').textContent =
+    'Etapa 1 de 2';
+
+  mostrar('orientacaoCpf');
+
+  mostrar('formCpf');
+
+  esconder('areaCodigo');
+
+  mostrar('btnCodigo');
+
+}
+
+
+function mostrarTelaCodigoAT() {
+
+  $('tituloLogin').textContent =
+    'Validação do código de acesso';
+
+  $('etapaLogin').textContent =
+    'Etapa 2 de 2';
+
+  esconder('orientacaoCpf');
+
+  esconder('formCpf');
+
+  mostrar('areaCodigo');
+
+  $('codigo').focus();
+
+  window.scrollTo({
+
+    top: 0,
+
+    behavior: 'smooth'
+
+  });
+
+}
+
+
+/****************************************************
+ * CONTROLE DA TRANSIÇÃO ENTRE AS TELAS
+ ****************************************************/
+
+const observadorCodigoAT = new MutationObserver(() => {
+
+  const codigoVisivel =
+
+    !$('areaCodigo').classList.contains('oculto');
+
+  const loginVisivel =
+
+    !$('telaLogin').classList.contains('oculto');
+
+  if (!loginVisivel) {
+
+    return;
+
+  }
+
+  if (codigoVisivel) {
+
+    mostrarTelaCodigoAT();
+
+  } else {
+
+    mostrarTelaCpfAT();
+
+  }
+
+});
+
+
+observadorCodigoAT.observe(
+
+  $('areaCodigo'),
+
+  {
+
+    attributes: true,
+
+    attributeFilter: ['class']
+
+  }
+
+);
+
+
+$('btnTrocarCpf').textContent =
+  'Voltar / Alterar CPF';
+
+
+$('btnSairFinal').addEventListener(
+
+  'click',
+
+  async () => {
+
+    await sair();
+
+    mostrarTelaCpfAT();
+
+    window.scrollTo({
+
+      top: 0,
+
+      behavior: 'smooth'
+
+    });
+
+  }
+
+);
+
+
+$('btnSair').addEventListener(
+
+  'click',
+
+  () => {
+
+    mostrarTelaCpfAT();
+
+  }
+
+);
 
 </script>
 
